@@ -1,0 +1,43 @@
+{
+ "runs": [
+  "eval-cite-t07-s3-a4",
+  "eval-cite-t07-s4-a4",
+  "eval-cite-t07-s5-a4",
+  "eval-cite-t07-s6-a4",
+  "eval-cite-t07-s7-a4",
+  "eval-cite-t07-s8-a4",
+  "eval-cite-t07-s9-a4",
+  "eval-cite-t07-s10-a4"
+ ],
+ "seeds": 8,
+ "mean_log_rr_diff": 0.023557278759820784,
+ "mean_log_rr_diff_ci95": [
+  -0.5561740899927946,
+  0.6368975377596473
+ ],
+ "decision": "inconclusive",
+ "ratio_of_rr_geometric": 1.0238369431774943,
+ "ratio_of_rr_ci95": [
+  0.5733986442202806,
+  1.8906062366279826
+ ],
+ "geometric_mean_rr_agent": 1.7174116024823867,
+ "geometric_mean_rr_agent_ci95": [
+  1.0525457673941512,
+  2.5664277004518246
+ ],
+ "seeds_meeting_target": 3,
+ "seeds_with_15_or_more_declines": 8,
+ "declined_per_seed": [
+  56,
+  44,
+  57,
+  42,
+  45,
+  42,
+  43,
+  41
+ ],
+ "declined_by_every_seed": 19,
+ "declined_by_at_least_one_seed": 94
+}

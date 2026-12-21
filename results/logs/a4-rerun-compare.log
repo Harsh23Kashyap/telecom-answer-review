@@ -1,0 +1,25 @@
+{
+ "matched": true,
+ "checks": [
+  {
+   "name": "cite decision agreement >= 97%",
+   "ok": true,
+   "detail": "326 of 326"
+  },
+  {
+   "name": "RR point within 10% relative",
+   "ok": true,
+   "detail": "1.4835 vs 1.4835 (0.0%)"
+  },
+  {
+   "name": "H1 and H2 verdicts unchanged",
+   "ok": true,
+   "detail": "H1 inconclusive; H2 inconclusive vs H1 inconclusive; H2 inconclusive"
+  },
+  {
+   "name": "exact status agreement (reported, not a tolerance item)",
+   "ok": true,
+   "detail": "326 of 326"
+  }
+ ]
+}

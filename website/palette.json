@@ -1,0 +1,196 @@
+{
+ "pairs": [
+  {
+   "name": "light ink text on bg",
+   "fg": "#16212b",
+   "bg": "#c3d7e5",
+   "kind": "text"
+  },
+  {
+   "name": "light muted text on bg",
+   "fg": "#2f3a44",
+   "bg": "#c3d7e5",
+   "kind": "text"
+  },
+  {
+   "name": "light ink text on surface",
+   "fg": "#16212b",
+   "bg": "#d0e0eb",
+   "kind": "text"
+  },
+  {
+   "name": "light muted text on surface",
+   "fg": "#2f3a44",
+   "bg": "#d0e0eb",
+   "kind": "text"
+  },
+  {
+   "name": "light ink text on paper",
+   "fg": "#16212b",
+   "bg": "#eaf1f6",
+   "kind": "text"
+  },
+  {
+   "name": "light muted text on paper",
+   "fg": "#2f3a44",
+   "bg": "#eaf1f6",
+   "kind": "text"
+  },
+  {
+   "name": "light link text on bg",
+   "fg": "#5d4c53",
+   "bg": "#c3d7e5",
+   "kind": "text"
+  },
+  {
+   "name": "light accent miss tile and focus ring on bg",
+   "fg": "#766069",
+   "bg": "#c3d7e5",
+   "kind": "ui"
+  },
+  {
+   "name": "light steel control border and right-tile edge on bg",
+   "fg": "#5f7183",
+   "bg": "#c3d7e5",
+   "kind": "ui"
+  },
+  {
+   "name": "light ink wrong tile on bg",
+   "fg": "#16212b",
+   "bg": "#c3d7e5",
+   "kind": "ui"
+  },
+  {
+   "name": "light link text on paper",
+   "fg": "#5d4c53",
+   "bg": "#eaf1f6",
+   "kind": "text"
+  },
+  {
+   "name": "light accent miss tile and focus ring on paper",
+   "fg": "#766069",
+   "bg": "#eaf1f6",
+   "kind": "ui"
+  },
+  {
+   "name": "light steel control border and right-tile edge on paper",
+   "fg": "#5f7183",
+   "bg": "#eaf1f6",
+   "kind": "ui"
+  },
+  {
+   "name": "light ink wrong tile on paper",
+   "fg": "#16212b",
+   "bg": "#eaf1f6",
+   "kind": "ui"
+  },
+  {
+   "name": "light button label on action",
+   "fg": "#fcf9fa",
+   "bg": "#5d4c53",
+   "kind": "text"
+  },
+  {
+   "name": "light brand band text",
+   "fg": "#fcf9fa",
+   "bg": "#766069",
+   "kind": "text"
+  },
+  {
+   "name": "dark ink text on bg",
+   "fg": "#dde7ee",
+   "bg": "#121a21",
+   "kind": "text"
+  },
+  {
+   "name": "dark muted text on bg",
+   "fg": "#b9c6d1",
+   "bg": "#121a21",
+   "kind": "text"
+  },
+  {
+   "name": "dark ink text on surface",
+   "fg": "#dde7ee",
+   "bg": "#1a252e",
+   "kind": "text"
+  },
+  {
+   "name": "dark muted text on surface",
+   "fg": "#b9c6d1",
+   "bg": "#1a252e",
+   "kind": "text"
+  },
+  {
+   "name": "dark ink text on paper",
+   "fg": "#dde7ee",
+   "bg": "#202c36",
+   "kind": "text"
+  },
+  {
+   "name": "dark muted text on paper",
+   "fg": "#b9c6d1",
+   "bg": "#202c36",
+   "kind": "text"
+  },
+  {
+   "name": "dark link text on bg",
+   "fg": "#bda8b0",
+   "bg": "#121a21",
+   "kind": "text"
+  },
+  {
+   "name": "dark accent miss tile and focus ring on bg",
+   "fg": "#bda8b0",
+   "bg": "#121a21",
+   "kind": "ui"
+  },
+  {
+   "name": "dark steel control border and right-tile edge on bg",
+   "fg": "#8193a3",
+   "bg": "#121a21",
+   "kind": "ui"
+  },
+  {
+   "name": "dark ink wrong tile on bg",
+   "fg": "#dde7ee",
+   "bg": "#121a21",
+   "kind": "ui"
+  },
+  {
+   "name": "dark link text on paper",
+   "fg": "#bda8b0",
+   "bg": "#202c36",
+   "kind": "text"
+  },
+  {
+   "name": "dark accent miss tile and focus ring on paper",
+   "fg": "#bda8b0",
+   "bg": "#202c36",
+   "kind": "ui"
+  },
+  {
+   "name": "dark steel control border and right-tile edge on paper",
+   "fg": "#8193a3",
+   "bg": "#202c36",
+   "kind": "ui"
+  },
+  {
+   "name": "dark ink wrong tile on paper",
+   "fg": "#dde7ee",
+   "bg": "#202c36",
+   "kind": "ui"
+  },
+  {
+   "name": "dark button label on action",
+   "fg": "#171214",
+   "bg": "#bda8b0",
+   "kind": "text"
+  },
+  {
+   "name": "dark brand band text",
+   "fg": "#171214",
+   "bg": "#bda8b0",
+   "kind": "text"
+  }
+ ]
+}

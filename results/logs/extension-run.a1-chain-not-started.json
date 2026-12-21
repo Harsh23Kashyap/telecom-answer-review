@@ -1,0 +1,11 @@
+{
+ "ran": true,
+ "command": "scripts/a1_chain.sh",
+ "started": "2026-12-09T10:52:43+0530",
+ "finished": "2026-12-09T11:54:11+0530",
+ "exit_code": 143,
+ "outputs": [],
+ "receipts": 0,
+ "amendment": "AMENDMENT-1.md",
+ "failure_kept": true
+}

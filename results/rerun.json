@@ -1,0 +1,263 @@
+{
+ "label": "clean rerun",
+ "environment": "fresh venv private/rerun-env/.venv built by uv sync --frozen --no-cache from environment/uv.lock; PYTHONDONTWRITEBYTECODE=1, UV_NO_CACHE=1, PIP_NO_CACHE_DIR=1; same shared Ollama 0.32.1 server (pinned manifest checked by the runner); the server's own prompt cache could not be turned off because studies may not restart the shared server",
+ "commands": [
+  "zsh -f validate/rerun_chain.sh (see the file; arms via scripts/run_arm_a1.py with run ids eval-cite-t0-rerun-a1, eval-forced-t0-rerun-a1, eval-nocontext-t0-rerun-a1; scripts/analyze.py --out rerun)"
+ ],
+ "compared": [
+  "results/runs/<arm>/decisions.jsonl: status and answer per qid",
+  "results/analysis/*.json: primary.rr_agent",
+  "results/analysis/*.json: verdict (H1, H2)"
+ ],
+ "excluded_fields": [
+  "seconds",
+  "elapsed",
+  "prompt_tokens",
+  "output_tokens",
+  "started",
+  "finished",
+  "bootstrap intervals (reported side by side, not a tolerance item)"
+ ],
+ "tolerances": {
+  "cite_decision_agreement_min": 0.97,
+  "rr_relative_max": 0.1,
+  "verdicts": "unchanged",
+  "forced_and_nocontext_agreement_min (added, not registered)": 0.97
+ },
+ "inputs": {
+  "results/runs/eval-cite-t0-a1/decisions.jsonl": "05638035c0b5d81c04e0b47de0a863d8583f442d7a19cbbea7fc3f8a4f9bf78c",
+  "results/runs/eval-cite-t0-rerun-a1/decisions.jsonl": "96d2025e22ddf43b4405136bccbc55314f63015c85c8b103edc28bebd2141f1c",
+  "results/runs/eval-forced-t0-a1/decisions.jsonl": "2e13a9c79ba9a40014af38d8b1eaf5c42e29adf03c0d29328082b1e70d70cc3c",
+  "results/runs/eval-forced-t0-rerun-a1/decisions.jsonl": "3714e4759a41083183df3be526e96d203456389b79095142b32c03b2088184a9",
+  "results/runs/eval-nocontext-t0-a1/decisions.jsonl": "ff9e3a0008167e5efe654d394acf4d8b431722d68f75f49e918ddde452038378",
+  "results/runs/eval-nocontext-t0-rerun-a1/decisions.jsonl": "2276a1144ec8e2e190c431c17aa1e3d592bf79f93537521848db4e4e3dde72bd",
+  "results/analysis/primary.json": "ce7819ea3762023d6925ccbfd490a3ff219d8dc166ed1bf78355e622a4cdf772",
+  "results/analysis/rerun.json": "f01970f0f4b45f0ea4e4e14da4776968313e8df6573b178fae7342dc320da609"
+ },
+ "checks": [
+  {
+   "name": "cite per-question decision agreement >= 97%",
+   "ok": true,
+   "registered": true,
+   "detail": "326 of 326"
+  },
+  {
+   "name": "forced per-question decision agreement >= 97%",
+   "ok": true,
+   "registered": false,
+   "detail": "326 of 326"
+  },
+  {
+   "name": "nocontext per-question decision agreement >= 97%",
+   "ok": true,
+   "registered": false,
+   "detail": "326 of 326"
+  },
+  {
+   "name": "RR point within 10% relative",
+   "ok": true,
+   "registered": true,
+   "detail": "1.9137 vs 1.9137 (0.0%)"
+  },
+  {
+   "name": "H1 verdict unchanged",
+   "ok": true,
+   "registered": true,
+   "detail": "H1 supported / H1 supported"
+  },
+  {
+   "name": "H2 verdict unchanged",
+   "ok": true,
+   "registered": true,
+   "detail": "H2 inconclusive / H2 inconclusive"
+  }
+ ],
+ "agreement": {
+  "cite": {
+   "agree": 326,
+   "n": 326,
+   "share": 1.0,
+   "differing_qids": []
+  },
+  "forced": {
+   "agree": 326,
+   "n": 326,
+   "share": 1.0,
+   "differing_qids": []
+  },
+  "nocontext": {
+   "agree": 326,
+   "n": 326,
+   "share": 1.0,
+   "differing_qids": []
+  }
+ },
+ "side_by_side": {
+  "declined": {
+   "sealed": 42,
+   "rerun": 42
+  },
+  "declined_by_status": {
+   "sealed": {
+    "abstained": 11,
+    "unverified": 31,
+    "unparsed": 0
+   },
+   "rerun": {
+    "abstained": 11,
+    "unverified": 31,
+    "unparsed": 0
+   }
+  },
+  "table_agent": {
+   "sealed": [
+    [
+     15,
+     27
+    ],
+    [
+     53,
+     231
+    ]
+   ],
+   "rerun": [
+    [
+     15,
+     27
+    ],
+    [
+     53,
+     231
+    ]
+   ]
+  },
+  "rr_agent": {
+   "sealed": 1.9137466307277629,
+   "rerun": 1.9137466307277629
+  },
+  "rr_agent_ci95": {
+   "sealed": [
+    1.0930288931186238,
+    3.0011660416072172
+   ],
+   "rerun": [
+    1.0930288931186238,
+    3.0011660416072172
+   ]
+  },
+  "table_colbert": {
+   "sealed": [
+    [
+     13,
+     29
+    ],
+    [
+     55,
+     229
+    ]
+   ],
+   "rerun": [
+    [
+     13,
+     29
+    ],
+    [
+     55,
+     229
+    ]
+   ]
+  },
+  "log_rr_diff_ci95": {
+   "sealed": [
+    -0.5081690042485707,
+    0.8924905201695271
+   ],
+   "rerun": [
+    -0.5081690042485707,
+    0.8924905201695271
+   ]
+  },
+  "overlap_agent_colbert": {
+   "sealed": 10,
+   "rerun": 10
+  },
+  "forced": {
+   "sealed": {
+    "correct": 258,
+    "n": 326,
+    "acc": 0.7914110429447853,
+    "wilson95": [
+     0.7440387759429795,
+     0.8319955426184648
+    ]
+   },
+   "rerun": {
+    "correct": 258,
+    "n": 326,
+    "acc": 0.7914110429447853,
+    "wilson95": [
+     0.7440387759429795,
+     0.8319955426184648
+    ]
+   }
+  },
+  "nocontext": {
+   "sealed": {
+    "correct": 201,
+    "n": 326,
+    "acc": 0.6165644171779141,
+    "wilson95": [
+     0.562716907951613,
+     0.6676968194729647
+    ]
+   },
+   "rerun": {
+    "correct": 201,
+    "n": 326,
+    "acc": 0.6165644171779141,
+    "wilson95": [
+     0.562716907951613,
+     0.6676968194729647
+    ]
+   }
+  },
+  "cite_selective": {
+   "sealed": {
+    "correct": 231,
+    "n": 284,
+    "acc": 0.8133802816901409,
+    "wilson95": [
+     0.7639953371711765,
+     0.8544006391826193
+    ]
+   },
+   "rerun": {
+    "correct": 231,
+    "n": 284,
+    "acc": 0.8133802816901409,
+    "wilson95": [
+     0.7639953371711765,
+     0.8544006391826193
+    ]
+   }
+  },
+  "cite_coverage": {
+   "sealed": 0.8711656441717791,
+   "rerun": 0.8711656441717791
+  },
+  "forced_vs_nocontext_mcnemar": {
+   "sealed": [
+    82,
+    25,
+    2.9080967413009272e-08
+   ],
+   "rerun": [
+    82,
+    25,
+    2.9080967413009272e-08
+   ]
+  }
+ },
+ "matched": true,
+ "differences": []
+}

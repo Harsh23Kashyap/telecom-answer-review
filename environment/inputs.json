@@ -1,0 +1,44 @@
+{
+ "upstream_repo": "https://github.com/Alexgichamba/itu_qna_challenge",
+ "upstream_commit": "8d45393c0f7de103cdb6c21d55a4dc74dc8ec458",
+ "files": {
+  "366qs.txt": "aa7aa00c29016626bfe7172d0ce2a3850fb0107196386965510e7c07109be4bd",
+  "Retrieval Results.json": "be3e8cb50ae717a90f0a80c5b82016ea34df24e671a587a3c8bd46e71e1d00a3",
+  "errors_phi2.json": "c0dc914b7a7491bb1765aae7bbb3ffe3c938800c786f2f58806831ecf4fb6723",
+  "gpt-4o-question-topk-analysis.json": "1d1c06be8a02299a8ccc031edeaea344af07c368647879d44755967a2208e16f",
+  "brian_colbert_eval.json": "310ad84ac3d18808910360fed29fefac22db38c0129c098ab70550b2805ba22a",
+  "teddy_colbert_eval.json": "31834a65474606570dfae209036663f589f0a1ae11ea5689fb948f45b1a9bda6",
+  "alex_bm25_eval.json": "89b9cd83c273aa564f4d845715805be19b9a224c52c5a9857d0b662f84adfcba",
+  "phi2_human_evaluations.json": "86b937ef28853f1ee70657f91c8c2b708de4140e1c97df9b1da26a6b1c848e2f",
+  "falcon_responses.json": "03b1dc566daa23af7849542605dfb414cc8de2d91b0119c6d1bd15e472f57ab5",
+  "errors_falcon.csv": "8daf07aa58f4aa4a2f4ba5f874c8bd52b50d31f45354bc9fad7ea36099f50e60",
+  "abbreviations.txt": "bcbf2c995186412676f2239212128d8c53db12b8ffccff34d6a2a493a799a36a"
+ },
+ "model": {
+  "name": "qwen2.5:7b-instruct-q4_K_M",
+  "manifest_sha256": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+  "layers": [
+   {
+    "mediaType": "application/vnd.ollama.image.model",
+    "digest": "sha256:2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730",
+    "size": 4683073952
+   },
+   {
+    "mediaType": "application/vnd.ollama.image.system",
+    "digest": "sha256:66b9ea09bd5b7099cbb4fc820f31b575c0366fa439b08245566692c6784e281e",
+    "size": 68
+   },
+   {
+    "mediaType": "application/vnd.ollama.image.template",
+    "digest": "sha256:eb4402837c7829a690fa845de4d7f3fd842c2adee476d5341da8a46ea9255175",
+    "size": 1482
+   },
+   {
+    "mediaType": "application/vnd.ollama.image.license",
+    "digest": "sha256:832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+    "size": 11343
+   }
+  ],
+  "weights_sha256_verified": true
+ }
+}

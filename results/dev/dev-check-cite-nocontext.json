@@ -1,0 +1,87 @@
+{
+ "n_dev": 40,
+ "context_arm_for_ordering": "cite",
+ "context": {
+  "correct": 33,
+  "n": 40,
+  "acc": 0.825,
+  "wilson95": [
+   0.6805000953869541,
+   0.9125458630150444
+  ]
+ },
+ "nocontext": {
+  "correct": 25,
+  "n": 40,
+  "acc": 0.625,
+  "wilson95": [
+   0.4703243901750228,
+   0.7577702092103612
+  ]
+ },
+ "context_vs_nocontext_mcnemar": [
+  12,
+  4,
+  0.076812744140625
+ ],
+ "cite_status_counts": {
+  "answered": 36,
+  "abstained": 0,
+  "unverified": 4,
+  "unparsed": 0
+ },
+ "cite_decline_rate": 0.1,
+ "cite_decline_rate_wilson95": [
+  0.039579528407411566,
+  0.23051775355935938
+ ],
+ "cite_selective": {
+  "correct": 30,
+  "n": 36,
+  "acc": 0.8333333333333334,
+  "wilson95": [
+   0.6810920555117621,
+   0.9212955245089851
+  ]
+ },
+ "phi2_dev": {
+  "correct": 34,
+  "n": 40
+ },
+ "dev_table_declined_vs_phi2_error": [
+  [
+   2,
+   2
+  ],
+  [
+   4,
+   32
+  ]
+ ],
+ "phi2_base_error_all_366": 0.20218579234972678,
+ "expected_declined_at_326": 32.6,
+ "power_katz_lower_gt_1": {
+  "0.04": {
+   "1.5": 0.0915,
+   "2.0": 0.19025,
+   "2.5": 0.27525,
+   "3.0": 0.31775
+  },
+  "0.1": {
+   "1.5": 0.3065,
+   "2.0": 0.69175,
+   "2.5": 0.918,
+   "3.0": 0.986
+  },
+  "0.231": {
+   "1.5": 0.42125,
+   "2.0": 0.866,
+   "2.5": 0.98275,
+   "3.0": 0.99825
+  }
+ },
+ "seconds_per_question": {
+  "cite": 23.109499999999997,
+  "nocontext": 2.263
+ }
+}

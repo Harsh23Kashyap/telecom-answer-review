@@ -1,0 +1,14 @@
+{
+ "arm": "cite",
+ "cohort": "eval",
+ "n": 326,
+ "temperature": 0.7,
+ "seed": 8,
+ "model": "qwen2.5:7b-instruct-q4_K_M",
+ "num_ctx": 8192,
+ "num_predict": 256,
+ "k": 13,
+ "amendment": "AMENDMENT-4.md",
+ "started": "2026-12-16T05:52:38+0530",
+ "seal_checked": true
+}

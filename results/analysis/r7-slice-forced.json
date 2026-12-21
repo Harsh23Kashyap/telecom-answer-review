@@ -1,0 +1,23 @@
+{
+ "label": "post hoc fill of BASELINE_FIDELITY R7 (fix round 1); slice only, not in any endpoint",
+ "forced_run": "dev-forced-t0-a1",
+ "nocontext_run": "dev-nocontext-t0",
+ "n": 40,
+ "forced_right": 35,
+ "forced_wilson95": [
+  0.7388788003201471,
+  0.9454049978360052
+ ],
+ "nocontext_right": 25,
+ "gain_points": 25.0,
+ "mcnemar_forced_vs_nocontext": [
+  12,
+  2,
+  0.012939453125
+ ],
+ "band_60_to_95_met": true,
+ "gain_positive": true,
+ "statuses": {
+  "answered": 40
+ }
+}

@@ -1,0 +1,13 @@
+{
+  "original_seals_unchanged": 4,
+  "original_frozen_files_unchanged": 36,
+  "redacted_public_copies": [
+    {
+      "path": "PROTOCOL.md",
+      "original_sha256": "c4fe7ef3264c6c4560582f80c7ffb9d33b93f2f78044aff4ae1ba4fd2f953a5d",
+      "public_sha256": "8e8484938ba4a54ee19def1c76233a9d11169a3070667df98d36f3e8ef7ceea6"
+    }
+  ],
+  "private_omitted_originals": [],
+  "original_full_freeze_gate_passed_by_public_copy": false
+}

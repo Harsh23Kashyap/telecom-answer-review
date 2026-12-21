@@ -1,0 +1,146 @@
+{
+ "paper": {
+  "title": "ColBERT Retrieval and Ensemble Response Scoring for Language Model Question Answering",
+  "version": "arXiv:2408.10808v2 (13 Oct 2024); published as IEEE Globecom Workshops 2024, DOI 10.1109/GCWkshp64532.2024.11100297",
+  "url": "https://arxiv.org/abs/2408.10808",
+  "pdf_sha256": "a7fb82a50478015ac84d607887c96c4739331f26cee9e1310d5ed5b2525ca6d4",
+  "source_bundle_sha256": "5c372ff53f53c61e3fee4191e2a2f44cb6afae856d8823ecbfab0d8349d2ea3f"
+ },
+ "pages_total": 7,
+ "pages_read": 7,
+ "how_read": "LaTeX source read in full (699 lines, including commented-out tables); all 7 PDF pages rendered at 80 dpi and inspected as images",
+ "figures_total": 2,
+ "figures_inspected": [
+  "Fig. 1 system diagram (both_sys.png, inspected as an image)",
+  "Fig. 2 accuracy vs k for chunk sizes 100, 150, 200 (inspected on rendered page 4; plotted coordinates read from the pgfplots source)"
+ ],
+ "tables_total": 8,
+ "tables_read": [
+  "I",
+  "II",
+  "III",
+  "IV",
+  "V",
+  "VI",
+  "VII",
+  "VIII"
+ ],
+ "code": {
+  "repo": "https://github.com/Alexgichamba/itu_qna_challenge",
+  "commit": "8d45393c0f7de103cdb6c21d55a4dc74dc8ec458",
+  "license": "none (no LICENSE file); kept in private/ only",
+  "files_read": [
+   {
+    "path": "README.md",
+    "lines": 74
+   },
+   {
+    "path": "requirements.txt",
+    "lines": 18
+   },
+   {
+    "path": "install_dependencies.sh",
+    "lines": 26
+   },
+   {
+    "path": "experiments/count-binary-recall.py",
+    "lines": 73
+   },
+   {
+    "path": "experiments/gpt4_bin_recall.py",
+    "lines": 37
+   },
+   {
+    "path": "experiments/human_eval_colbert_retrieval.py",
+    "lines": 127
+   },
+   {
+    "path": "experiments/human_eval_bm25.py",
+    "lines": 125
+   },
+   {
+    "path": "experiments/gpt-4o-question-topk-analysis.py",
+    "lines": 173
+   },
+   {
+    "path": "experiments/errors_phi2.py",
+    "lines": 274
+   },
+   {
+    "path": "experiments/human_eval_phi2.py",
+    "lines": 222
+   },
+   {
+    "path": "experiments/analyze_errors.py",
+    "lines": 142
+   },
+   {
+    "path": "experiments/errors_falcon.py",
+    "lines": 366
+   },
+   {
+    "path": "experiments/ensemble_search.py",
+    "lines": 92
+   },
+   {
+    "path": "phi2_final_submission.py",
+    "lines": 295
+   },
+   {
+    "path": "data/data_prep.py",
+    "lines": 122
+   }
+  ]
+ },
+ "code_lines_read": 2166,
+ "excluded": [
+  {
+   "path": "falcon_final_submission.py",
+   "reason": "Falcon-7B inference on the 2,000 private questions; same prompt and scoring as experiments/errors_falcon.py, which was read"
+  },
+  {
+   "path": "experiments/phi2_colbert_k_ablation.py",
+   "reason": "GPU Phi-2 sweep for Fig. 2; needs the unreleased corpus index; Fig. 2 values read from the LaTeX source"
+  },
+  {
+   "path": "experiments/phi2_ensemble_ablations.py",
+   "reason": "GPU Phi-2 ensemble sweep; outputs not used in the reproduced component"
+  },
+  {
+   "path": "experiments/bm25.py",
+   "reason": "builds BM25 retrieval from the Zindi corpus, which is not fetched; its output data/results_bm25_search.json is used instead"
+  },
+  {
+   "path": "experiments/bm25_w_rerank.py",
+   "reason": "BM25 plus reranker variant not reported in the paper's tables"
+  },
+  {
+   "path": "experiments/Retrieval Analysis.ipynb",
+   "reason": "exploratory notebook; the counts it would show are recomputed from the JSON files"
+  },
+  {
+   "path": "experiments/medmcqa/",
+   "reason": "out-of-domain MedMCQA experiment (Table V); not the reproduced component"
+  },
+  {
+   "path": "experiments/medqa/",
+   "reason": "MedQA experiment not reported in the paper"
+  },
+  {
+   "path": "finetuning/",
+   "reason": "LoRA and embedding fine-tuning; needs an A100 per the README; not reproduced"
+  },
+  {
+   "path": "data/prepare_docs.py",
+   "reason": "corpus chunking and glossary extraction over the Zindi corpus, which is not fetched; the abbreviation matcher it exports is identical to the copy read in gpt-4o-question-topk-analysis.py and errors_falcon.py"
+  }
+ ],
+ "open_questions": [
+  "Table IV reports Phi-2 at 80.3% on the 366 public questions, but data/errors_phi2.json holds 74 errors, which gives 292/366 = 79.8% (the Fig. 2 value at k = 13, chunk size 150). Which run produced 80.3%?",
+  "Table IV reports Falcon-7B at 60.1% (Table II: 59.6% at k = 3), but data/falcon_responses.json selects the correct option on 222/366 = 60.7% and data/errors_falcon.csv lists 144 errors, also 60.7%.",
+  "Table VIII mixes two populations: the dataset row is the 122-question human sample (24 misses, 98 hits) while the error-set row is all 74 Phi-2 errors labelled by humans in data/phi2_human_evaluations.json (37 and 37), not the errors inside the 122-question sample.",
+  "The human sampling scripts assign 366 // 4 = 91 questions per ColBERT evaluator and 366 // 3 = 122 to the BM25 evaluator, but the released ColBERT files hold 61 + 61 = 122 questions, the same 122 as the BM25 file. How were the 122 chosen?",
+  "Is data/Retrieval Results.json (top 20 per question, judged by GPT-4o-mini) the same ColBERT index and chunk size 150 as the retrieval inside errors_phi2.json? To be checked by comparing chunk texts.",
+  "The 81.9% (Phi-2) and 57.3% (Falcon-7B) private-set accuracies cannot be checked: the 2,000 private answers are not released."
+ ]
+}

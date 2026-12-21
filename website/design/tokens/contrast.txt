@@ -1,0 +1,90 @@
+palette.py: brand #766069 oklch(0.5137 0.0313 351.75), anchor 700, drift 0.0, neutral hue brand, generated 2026-12-16
+
+SCALES  step brand     neutral   success   warning   danger    info      
+        50   #f8f6f7   #fcf9fa   #f4f8f4   #faf6f1   #fdf5f4   #f4f7fa   
+        100  #f1ecee   #f6f2f4   #e6f0e8   #f4ebe0   #fae8e6   #e7eef4   
+        200  #e5dade   #e9e5e6   #cee3d1   #ecd9c0   #f9d2cd   #d0dfec   
+        300  #d3c3c9   #d8d2d5   #b0cfb5   #dec199   #efb5ae   #b2c9dd   
+        400  #bda8b0   #aaa2a5   #8cb794   #cba36c   #e1938a   #90afca   
+        500  #a58c96   #7e7679   #6b9d75   #b38644   #ca736a   #7094b2   
+        600  #8c747e   #60585b   #52835c   #986d28   #ae5a52   #577a97   
+        700 *#766069   #4a4346   #416c4a   #7e581b   #914841   #46647d   
+        800  #5d4c53   #332d2f   #34563b   #654617   #743934   #385064   
+        900  #493b41   #241f21   #2a4430   #503815   #5b2e2a   #2d3f4f   
+        950  #2c2427   #171214   #1b2b1e   #32230e   #391d1b   #1c2832   
+        * = your input, unchanged (nearest-lightness step)
+
+TOKENS (dark-mode mapping)   light                        dark
+  background                 #fcf9fa neutral-50           #171214 neutral-950
+  foreground                 #171214 neutral-950          #fcf9fa neutral-50
+  card                       #fefdfd neutral-50 lifted    #241f21 neutral-900
+  card-foreground            #171214 neutral-950          #fcf9fa neutral-50
+  popover                    #fefdfd neutral-50 lifted    #241f21 neutral-900
+  popover-foreground         #171214 neutral-950          #fcf9fa neutral-50
+  primary                    #766069 brand-700            #bda8b0 brand-400
+  primary-foreground         #fcf9fa neutral-50           #171214 neutral-950
+  secondary                  #f6f2f4 neutral-100          #332d2f neutral-800
+  secondary-foreground       #241f21 neutral-900          #fcf9fa neutral-50
+  muted                      #f6f2f4 neutral-100          #332d2f neutral-800
+  muted-foreground           #60585b neutral-600          #aaa2a5 neutral-400
+  accent                     #f1ecee brand-100            #493b41 brand-900
+  accent-foreground          #5d4c53 brand-800            #f1ecee brand-100
+  destructive                #ae5a52 danger-600           #ca736a danger-500
+  destructive-foreground     #fcf9fa neutral-50           #171214 neutral-950
+  border                     #e9e5e6 neutral-200          #332d2f neutral-800
+  input                      #d8d2d5 neutral-300          #4a4346 neutral-700
+  ring                       #8c747e brand-600            #bda8b0 brand-400
+  chart-1                    #967f88 chart                #a8919a chart
+  chart-2                    #bf9f73 chart                #d2b285 chart
+  chart-3                    #496e4a chart                #5a805b chart
+  chart-4                    #92c6e5 chart                #a4d9f9 chart
+  chart-5                    #6e3e36 chart                #814e46 chart
+  link                       #766069 brand-700            #bda8b0 brand-400
+
+CONTRAST (WCAG 2.2: text needs 4.5:1 for AA, 7:1 for AAA; large text and UI parts 3:1)
+  light
+       body text                          #171214 on #fcf9fa    17.71  AAA
+       muted text on page                 #60585b on #fcf9fa     6.59  AA
+       muted text on muted                #60585b on #f6f2f4     6.22  AA
+       card text                          #171214 on #fefdfd    18.25  AAA
+       primary button label               #fcf9fa on #766069     5.50  AA
+       secondary button label             #241f21 on #f6f2f4    14.64  AAA
+       accent label                       #5d4c53 on #f1ecee     6.85  AA
+       destructive button label           #fcf9fa on #ae5a52     4.58  AA
+       link text                          #766069 on #fcf9fa     5.50  AA
+       primary used as text               #766069 on #fcf9fa     5.50  AA
+       focus ring vs page                 #8c747e on #fcf9fa     4.08  ok
+       input border vs page               #d8d2d5 on #fcf9fa     1.42  info     decorative edge; give inputs a fill or a label so they do not rely on it
+       success badge 700 on 50            #416c4a on #f4f8f4     5.64  AA
+       warning badge 700 on 50            #7e581b on #faf6f1     5.92  AA
+       danger badge 700 on 50             #914841 on #fdf5f4     6.09  AA
+       info badge 700 on 50               #46647d on #f4f7fa     5.78  AA
+  dark
+       body text                          #fcf9fa on #171214    17.71  AAA
+       muted text on page                 #aaa2a5 on #171214     7.43  AAA
+       muted text on muted                #aaa2a5 on #332d2f     5.41  AA
+       card text                          #fcf9fa on #241f21    15.52  AAA
+       primary button label               #171214 on #bda8b0     8.29  AAA
+       secondary button label             #fcf9fa on #332d2f    12.89  AAA
+       accent label                       #f1ecee on #493b41     9.05  AAA
+       destructive button label           #171214 on #ca736a     5.45  AA
+       link text                          #bda8b0 on #171214     8.29  AAA
+       primary used as text               #bda8b0 on #171214     8.29  AAA
+       focus ring vs page                 #bda8b0 on #171214     8.29  ok
+       input border vs page               #4a4346 on #171214     1.93  info     decorative edge; give inputs a fill or a label so they do not rely on it
+       success badge 300 on 950           #b0cfb5 on #1b2b1e     8.82  AAA
+       warning badge 300 on 950           #dec199 on #32230e     8.82  AAA
+       danger badge 300 on 950            #efb5ae on #391d1b     8.71  AAA
+       info badge 300 on 950              #b2c9dd on #1c2832     8.79  AAA
+  0 flagged pair(s)
+
+COLOR RULE (SKILL.md)
+  ok: the input is not one of the banned AI-default colours
+  generated tokens never use #000000; dark mode sits on warm charcoal #171214
+
+PREVIEW
+  realtimecolors light  https://www.realtimecolors.com/?colors=171214-fcf9fa-766069-e5dade-bf9f73
+  realtimecolors dark   https://www.realtimecolors.com/?colors=fcf9fa-171214-bda8b0-5d4c53-d2b285
+                        (no dark parameter exists, so the dark link swaps the colours itself)
+  uicolors compare      https://uicolors.app/generate/766069
+                        (link only: their algorithm is unpublished and their API is paid)

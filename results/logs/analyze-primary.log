@@ -1,0 +1,82 @@
+{
+ "primary": {
+  "n": 326,
+  "declined": 42,
+  "declined_by_status": {
+   "abstained": 11,
+   "unverified": 31,
+   "unparsed": 0
+  },
+  "table_agent": [
+   [
+    15,
+    27
+   ],
+   [
+    53,
+    231
+   ]
+  ],
+  "rr_agent": 1.9137466307277629,
+  "rr_agent_ci95": [
+   1.0930288931186238,
+   3.0011660416072172
+  ],
+  "fisher_p_agent": 0.01499687554119858,
+  "table_colbert": [
+   [
+    13,
+    29
+   ],
+   [
+    55,
+    229
+   ]
+  ],
+  "rr_colbert": 1.5982683982683983,
+  "log_rr_diff": 0.18014211532102237,
+  "log_rr_diff_ci95": [
+   -0.5081690042485707,
+   0.8924905201695271
+  ],
+  "overlap_agent_colbert": 10
+ },
+ "verdict": "H1 supported; H2 inconclusive",
+ "phi2": {
+  "correct": 258,
+  "n": 326
+ },
+ "forced": {
+  "correct": 258,
+  "n": 326,
+  "acc": 0.7914110429447853,
+  "wilson95": [
+   0.7440387759429795,
+   0.8319955426184648
+  ]
+ },
+ "nocontext": {
+  "correct": 201,
+  "n": 326,
+  "acc": 0.6165644171779141,
+  "wilson95": [
+   0.562716907951613,
+   0.6676968194729647
+  ]
+ },
+ "cite_coverage": 0.8711656441717791,
+ "cite_selective": {
+  "correct": 231,
+  "n": 284,
+  "acc": 0.8133802816901409,
+  "wilson95": [
+   0.7639953371711765,
+   0.8544006391826193
+  ]
+ },
+ "forced_vs_nocontext_mcnemar": [
+  82,
+  25,
+  2.9080967413009272e-08
+ ]
+}

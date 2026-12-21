@@ -1,0 +1,482 @@
+{
+ "validator": "validate/validate_extension.py",
+ "rule": "amendment-3",
+ "inputs": {
+  "private/upstream/data/366qs.txt": "aa7aa00c29016626bfe7172d0ce2a3850fb0107196386965510e7c07109be4bd",
+  "private/upstream/data/Retrieval Results.json": "be3e8cb50ae717a90f0a80c5b82016ea34df24e671a587a3c8bd46e71e1d00a3",
+  "private/upstream/data/errors_phi2.json": "c0dc914b7a7491bb1765aae7bbb3ffe3c938800c786f2f58806831ecf4fb6723",
+  "private/upstream/data/gpt-4o-question-topk-analysis.json": "1d1c06be8a02299a8ccc031edeaea344af07c368647879d44755967a2208e16f",
+  "private/upstream/data/brian_colbert_eval.json": "310ad84ac3d18808910360fed29fefac22db38c0129c098ab70550b2805ba22a",
+  "private/upstream/data/teddy_colbert_eval.json": "31834a65474606570dfae209036663f589f0a1ae11ea5689fb948f45b1a9bda6",
+  "results/runs/eval-cite-t0-a1/decisions.jsonl": "05638035c0b5d81c04e0b47de0a863d8583f442d7a19cbbea7fc3f8a4f9bf78c",
+  "results/runs/eval-forced-t0-a1/decisions.jsonl": "2e13a9c79ba9a40014af38d8b1eaf5c42e29adf03c0d29328082b1e70d70cc3c",
+  "results/runs/eval-nocontext-t0-a1/decisions.jsonl": "ff9e3a0008167e5efe654d394acf4d8b431722d68f75f49e918ddde452038378",
+  "results/analysis/primary.json": "ce7819ea3762023d6925ccbfd490a3ff219d8dc166ed1bf78355e622a4cdf772"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "sha256 366qs.txt equals environment/inputs.json",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sha256 Retrieval Results.json equals environment/inputs.json",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sha256 errors_phi2.json equals environment/inputs.json",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sha256 gpt-4o-question-topk-analysis.json equals environment/inputs.json",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sha256 brian_colbert_eval.json equals environment/inputs.json",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sha256 teddy_colbert_eval.json equals environment/inputs.json",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "366 questions, 74 Phi-2 errors",
+   "ok": true,
+   "detail": "366 questions, 74 errors"
+  },
+  {
+   "name": "cohort is 326 non-slice questions",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "cite: decisions cover exactly the cohort, once each",
+   "ok": true,
+   "detail": "326 rows, 326 distinct"
+  },
+  {
+   "name": "cite: decisions order equals progress.jsonl order",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "cite: progress counters 1..326",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "cite: progress status equals decisions status",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "cite: one receipt and payload per decision",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "cite: meta n=326, t=0, seed 0, model pinned",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "forced: decisions cover exactly the cohort, once each",
+   "ok": true,
+   "detail": "326 rows, 326 distinct"
+  },
+  {
+   "name": "forced: decisions order equals progress.jsonl order",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "forced: progress counters 1..326",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "forced: progress status equals decisions status",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "forced: one receipt and payload per decision",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "forced: meta n=326, t=0, seed 0, model pinned",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "nocontext: decisions cover exactly the cohort, once each",
+   "ok": true,
+   "detail": "326 rows, 326 distinct"
+  },
+  {
+   "name": "nocontext: decisions order equals progress.jsonl order",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "nocontext: progress counters 1..326",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "nocontext: progress status equals decisions status",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "nocontext: one receipt and payload per decision",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "nocontext: meta n=326, t=0, seed 0, model pinned",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "payload sha256 equals the receipt's input hash (978 calls)",
+   "ok": true,
+   "detail": "0 mismatched []"
+  },
+  {
+   "name": "payload model and options are the registered ones",
+   "ok": true,
+   "detail": "0 differ []"
+  },
+  {
+   "name": "context arms carry the released top-13 chunks; nocontext carries none",
+   "ok": true,
+   "detail": "0 differ []"
+  },
+  {
+   "name": "cite: status and option re-derived from all receipts equal decisions.jsonl",
+   "ok": true,
+   "detail": "0 of 326 differ []"
+  },
+  {
+   "name": "cite: 'correct' equals answered and option == released gold",
+   "ok": true,
+   "detail": "0 differ []"
+  },
+  {
+   "name": "forced: status and option re-derived from all receipts equal decisions.jsonl",
+   "ok": true,
+   "detail": "0 of 326 differ []"
+  },
+  {
+   "name": "forced: 'correct' equals answered and option == released gold",
+   "ok": true,
+   "detail": "0 differ []"
+  },
+  {
+   "name": "nocontext: status and option re-derived from all receipts equal decisions.jsonl",
+   "ok": true,
+   "detail": "0 of 326 differ []"
+  },
+  {
+   "name": "nocontext: 'correct' equals answered and option == released gold",
+   "ok": true,
+   "detail": "0 differ []"
+  },
+  {
+   "name": "per-type counts for category, release and option count (S3, S4)",
+   "ok": true,
+   "detail": "0 rows differ []"
+  },
+  {
+   "name": "n = 326 and declined count",
+   "ok": true,
+   "detail": "declined 42"
+  },
+  {
+   "name": "declined by status",
+   "ok": true,
+   "detail": "{\"abstained\": 11, \"unverified\": 31, \"unparsed\": 0}"
+  },
+  {
+   "name": "agent 2 x 2 table",
+   "ok": true,
+   "detail": "[[15, 27], [53, 231]]"
+  },
+  {
+   "name": "RR agent point estimate",
+   "ok": true,
+   "detail": "1.913747"
+  },
+  {
+   "name": "RR agent bootstrap interval within tolerance",
+   "ok": true,
+   "detail": "recomputed [1.0930288931186238, 3.0011660416072172]"
+  },
+  {
+   "name": "Fisher exact p",
+   "ok": true,
+   "detail": "0.0149969"
+  },
+  {
+   "name": "ColBERT matched-m table",
+   "ok": true,
+   "detail": "[[13, 29], [55, 229]]"
+  },
+  {
+   "name": "RR ColBERT point estimate",
+   "ok": true,
+   "detail": "1.598268"
+  },
+  {
+   "name": "log RR difference point",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "log RR difference interval within tolerance",
+   "ok": true,
+   "detail": "recomputed [-0.5081690042485707, 0.8924905201695271]"
+  },
+  {
+   "name": "overlap of the two flags",
+   "ok": true,
+   "detail": "10"
+  },
+  {
+   "name": "verdict",
+   "ok": true,
+   "detail": "H1 supported; H2 inconclusive"
+  },
+  {
+   "name": "Phi-2 right on cohort",
+   "ok": true,
+   "detail": "258"
+  },
+  {
+   "name": "forced accuracy and Wilson interval",
+   "ok": true,
+   "detail": "258 of 326"
+  },
+  {
+   "name": "nocontext accuracy and Wilson interval",
+   "ok": true,
+   "detail": "201 of 326"
+  },
+  {
+   "name": "cite coverage",
+   "ok": true,
+   "detail": "284 of 326"
+  },
+  {
+   "name": "cite selective accuracy and Wilson interval",
+   "ok": true,
+   "detail": "231 of 284"
+  },
+  {
+   "name": "forced vs nocontext McNemar",
+   "ok": true,
+   "detail": "82 vs 25, p 2.91e-08"
+  },
+  {
+   "name": "judge-only recall 355/366",
+   "ok": true,
+   "detail": "355 of 366"
+  },
+  {
+   "name": "human-only recall over 122",
+   "ok": true,
+   "detail": "98 of 122"
+  },
+  {
+   "name": "PPI recall point and interval",
+   "ok": true,
+   "detail": "0.8060 [0.7377604507236898, 0.8742614071998075]"
+  },
+  {
+   "name": "judge said found on human misses",
+   "ok": true,
+   "detail": "20 of 24"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder two cite decision rows",
+   "rejected": true,
+   "failed_checks": [
+    "cite: decisions order equals progress.jsonl order"
+   ]
+  },
+  {
+   "name": "change one ColBERT top-1 score",
+   "rejected": true,
+   "failed_checks": [
+    "sha256 Retrieval Results.json equals environment/inputs.json"
+   ]
+  },
+  {
+   "name": "change one cite answer option",
+   "rejected": true,
+   "failed_checks": [
+    "cite: status and option re-derived from all receipts equal decisions.jsonl",
+    "cite: 'correct' equals answered and option == released gold"
+   ]
+  },
+  {
+   "name": "drop one forced decision",
+   "rejected": true,
+   "failed_checks": [
+    "forced: decisions cover exactly the cohort, once each",
+    "forced: progress counters 1..326",
+    "forced: one receipt and payload per decision"
+   ]
+  },
+  {
+   "name": "replace a cohort question with a slice question",
+   "rejected": true,
+   "failed_checks": [
+    "nocontext: decisions cover exactly the cohort, once each",
+    "nocontext: decisions order equals progress.jsonl order",
+    "nocontext: one receipt and payload per decision"
+   ]
+  },
+  {
+   "name": "flip one forced 'correct' label",
+   "rejected": true,
+   "failed_checks": [
+    "forced: 'correct' equals answered and option == released gold",
+    "per-type counts for category, release and option count (S3, S4)",
+    "forced accuracy and Wilson interval",
+    "forced vs nocontext McNemar"
+   ]
+  },
+  {
+   "name": "flip one Phi-2 outcome label",
+   "rejected": true,
+   "failed_checks": [
+    "sha256 errors_phi2.json equals environment/inputs.json",
+    "366 questions, 74 Phi-2 errors",
+    "per-type counts for category, release and option count (S3, S4)",
+    "agent 2 x 2 table",
+    "RR agent point estimate",
+    "Fisher exact p"
+   ]
+  },
+  {
+   "name": "relabel one unverified cite decline as answered",
+   "rejected": true,
+   "failed_checks": [
+    "cite: status and option re-derived from all receipts equal decisions.jsonl",
+    "per-type counts for category, release and option count (S3, S4)",
+    "n = 326 and declined count",
+    "declined by status",
+    "agent 2 x 2 table",
+    "RR agent point estimate"
+   ]
+  },
+  {
+   "name": "inflate the reported RR by 5%",
+   "rejected": true,
+   "failed_checks": [
+    "RR agent point estimate"
+   ]
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": 1.9137466307277629,
+  "rr_agent_ci95": [
+   1.0930288931186238,
+   3.0011660416072172
+  ],
+  "table_agent": [
+   [
+    15,
+    27
+   ],
+   [
+    53,
+    231
+   ]
+  ],
+  "declined": 42,
+  "declined_by_status": {
+   "abstained": 11,
+   "unverified": 31,
+   "unparsed": 0
+  },
+  "fisher_p": 0.01499687554119858,
+  "table_colbert": [
+   [
+    13,
+    29
+   ],
+   [
+    55,
+    229
+   ]
+  ],
+  "rr_colbert": 1.5982683982683983,
+  "log_rr_diff_ci95": [
+   -0.5081690042485707,
+   0.8924905201695271
+  ],
+  "overlap": 10,
+  "verdict": "H1 supported; H2 inconclusive",
+  "phi2_right": 258,
+  "forced_right": 258,
+  "nocontext_right": 201,
+  "cite_answered": 284,
+  "cite_selective_right": 231,
+  "chunk_mismatch_among_answered": 50,
+  "forced_vs_nocontext_discordant": [
+   82,
+   25
+  ],
+  "mcnemar_p": 2.9080967413009272e-08,
+  "ppi_recall": 0.8060109289617486,
+  "ppi_ci95": [
+   0.7377604507236898,
+   0.8742614071998075
+  ],
+  "per_type_soft_differences": [],
+  "endpoint_from_receipts": {
+   "rule": "amendment-3",
+   "declined": 42,
+   "declined_by_status": {
+    "abstained": 11,
+    "unverified": 31,
+    "unparsed": 0
+   },
+   "table_agent": [
+    [
+     15,
+     27
+    ],
+    [
+     53,
+     231
+    ]
+   ],
+   "rr_agent": 1.9137466307277629,
+   "rr_agent_ci95": [
+    1.0930288931186238,
+    3.0011660416072172
+   ],
+   "h1": "H1 supported",
+   "forced_right": 258
+  }
+ },
+ "not_checked": [
+  "Phi-2 outcomes beyond the released errors_phi2.json",
+  "answer correctness beyond option-number equality with the released gold answer",
+  "wh-word and option-reference per-type rows: PROTOCOL.md does not fix the exact rule; differences under this validator's reading are listed in recomputed.per_type_soft_differences",
+  "per-type bootstrap intervals and Holm-adjusted p values"
+ ]
+}

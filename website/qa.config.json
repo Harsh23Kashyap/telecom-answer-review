@@ -1,0 +1,230 @@
+{
+ "base": "/",
+ "readySelector": "#app[data-ready]",
+ "retrySelector": "#retry",
+ "errorSelector": "#error",
+ "storageKeys": [
+  "colbert-qa-bench",
+  "colbert-qa-theme"
+ ],
+ "colorSchemes": [
+  "light",
+  "dark"
+ ],
+ "steps": [
+  {
+   "name": "filter to declined questions",
+   "actions": [
+    {
+     "click": "[data-filter=declined]"
+    }
+   ],
+   "expect": [
+    {
+     "text": [
+      "#count",
+      "^42 of 326 questions$"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "add the Phi-2 wrong filter",
+   "actions": [
+    {
+     "click": "[data-filter=wrong]"
+    }
+   ],
+   "expect": [
+    {
+     "text": [
+      "#count",
+      "^15 of 326 questions$"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "open a question from the list",
+   "actions": [
+    {
+     "click": "#qlist li:nth-child(2) .qrow"
+    }
+   ],
+   "expect": [
+    {
+     "visible": "#detail-h"
+    },
+    {
+     "text": [
+      "#detail",
+      "Agent, cite arm"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "pin it for comparison",
+   "actions": [
+    {
+     "click": "#pin"
+    }
+   ],
+   "expect": [
+    {
+     "text": [
+      "#pins-h",
+      "1 of 3"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "search finds no match and shows the empty state",
+   "actions": [
+    {
+     "click": "[data-filter=declined]"
+    },
+    {
+     "click": "[data-filter=wrong]"
+    },
+    {
+     "fill": [
+      "#find",
+      "zzzz no such question"
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "visible": "#empty"
+    },
+    {
+     "text": [
+      "#count",
+      "^0 of 326"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "clear filters brings all questions back",
+   "actions": [
+    {
+     "click": "#clear"
+    }
+   ],
+   "expect": [
+    {
+     "text": [
+      "#count",
+      "^326 of 326 questions$"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "filter to questions declined by all 8 seeds",
+   "actions": [
+    {
+     "click": "[data-filter=all8]"
+    }
+   ],
+   "expect": [
+    {
+     "text": [
+      "#count",
+      "^19 of 326 questions$"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "open one and read its seed count",
+   "actions": [
+    {
+     "click": "#qlist li:nth-child(1) .qrow"
+    }
+   ],
+   "expect": [
+    {
+     "text": [
+      "#detail",
+      "Declined by 8 of 8 at temperature 0.7"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "clear the seed filter",
+   "actions": [
+    {
+     "click": "[data-filter=all8]"
+    }
+   ],
+   "expect": [
+    {
+     "text": [
+      "#count",
+      "^326 of 326 questions$"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "theme toggle switches to dark",
+   "actions": [
+    {
+     "click": "#theme-toggle"
+    }
+   ],
+   "expect": [
+    {
+     "text": [
+      "#theme-toggle",
+      "Light theme"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "open the methods disclosure",
+   "actions": [
+    {
+     "click": "#notes details:first-child summary"
+    }
+   ],
+   "expect": [
+    {
+     "visible": "#notes details[open] p"
+    }
+   ]
+  }
+ ],
+ "motion": {
+  "reducedExpect": [
+   {
+    "hidden": "#play"
+   }
+  ],
+  "play": "#play",
+  "pausedExpect": [
+   {
+    "text": [
+     "#playstate",
+     "paused"
+    ]
+   }
+  ]
+ },
+ "export": {
+  "before": [
+   {
+    "click": "#pin"
+   }
+  ],
+  "trigger": "#export",
+  "checker": "python3 website/tools/check_export.py {file}"
+ },
+ "minTabStops": 10
+}

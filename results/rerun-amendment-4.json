@@ -1,0 +1,107 @@
+{
+ "label": "clean rerun",
+ "seed": 3,
+ "amendment": "AMENDMENT-4.md",
+ "environment": "fresh venv private/a4-rerun-env/.venv built by uv sync --frozen --no-cache from environment/uv.lock, deleted after this comparison; PYTHONDONTWRITEBYTECODE=1, UV_NO_CACHE=1, PIP_NO_CACHE_DIR=1; same shared Ollama server (identity checked by the sealed runner), whose prompt cache and 2-request batching cannot be turned off without restarting it, which this package may not do; ran while the sealed chain was decoding",
+ "commands": [
+  "zsh -f validate/rerun_a4_chain.sh 3 (scripts/a4_rerun.py = sealed a4_run.main with run id suffix -rerun)",
+  "validate/compare_rerun_a4.py --seed 3"
+ ],
+ "compared": [
+  "results/runs/<run>/decisions.jsonl: declined or not, and option, per qid",
+  "per-seed RR point, H1 and H2 verdicts (recomputed here from decisions)"
+ ],
+ "excluded_fields": [
+  "seconds",
+  "elapsed",
+  "prompt_tokens",
+  "output_tokens",
+  "attempt",
+  "receipt",
+  "bootstrap intervals (reported side by side)"
+ ],
+ "tolerances": {
+  "cite_decision_agreement_min": 0.97,
+  "rr_relative_max": 0.1,
+  "verdicts": "unchanged"
+ },
+ "inputs": {
+  "results/runs/eval-cite-t07-s3-a4/decisions.jsonl": "bb43ec6d113e86d6a587a2cf2e2e2a1ac32ce55d1e603a35d16e9318d2dbdde0",
+  "results/runs/eval-cite-t07-s3-a4-rerun/decisions.jsonl": "4b079e56692209ba127e89c85818b4a9e8dd0f04f092ce9ba6b175680a80a830"
+ },
+ "checks": [
+  {
+   "name": "cite decision agreement >= 97%",
+   "ok": true,
+   "detail": "326 of 326"
+  },
+  {
+   "name": "RR point within 10% relative",
+   "ok": true,
+   "detail": "1.4835 vs 1.4835 (0.0%)"
+  },
+  {
+   "name": "H1 and H2 verdicts unchanged",
+   "ok": true,
+   "detail": "H1 inconclusive; H2 inconclusive vs H1 inconclusive; H2 inconclusive"
+  },
+  {
+   "name": "exact status agreement (reported, not a tolerance item)",
+   "ok": true,
+   "detail": "326 of 326"
+  }
+ ],
+ "side_by_side": {
+  "sealed": {
+   "declined": 56,
+   "table_agent": [
+    [
+     16,
+     40
+    ],
+    [
+     52,
+     218
+    ]
+   ],
+   "rr_agent": 1.4835164835164834,
+   "rr_agent_ci95": [
+    0.842807426174131,
+    2.3142280271154734
+   ],
+   "log_rr_diff": -0.08004270767353638,
+   "log_rr_diff_ci95": [
+    -0.7336047168188391,
+    0.5364685666515695
+   ],
+   "verdict": "H1 inconclusive; H2 inconclusive"
+  },
+  "rerun": {
+   "declined": 56,
+   "table_agent": [
+    [
+     16,
+     40
+    ],
+    [
+     52,
+     218
+    ]
+   ],
+   "rr_agent": 1.4835164835164834,
+   "rr_agent_ci95": [
+    0.842807426174131,
+    2.3142280271154734
+   ],
+   "log_rr_diff": -0.08004270767353638,
+   "log_rr_diff_ci95": [
+    -0.7336047168188391,
+    0.5364685666515695
+   ],
+   "verdict": "H1 inconclusive; H2 inconclusive"
+  },
+  "differing_qids": []
+ },
+ "matched": true,
+ "differences": []
+}

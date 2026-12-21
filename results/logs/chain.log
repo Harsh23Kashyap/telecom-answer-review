@@ -1,0 +1,3 @@
+chain stopped at eval-cite-t0 exit 143
+attempt2 of the chain: queued 07:54:03, SIGTERM (exit 143) at 07:58:32 while still waiting in the heavy queue, before any run directory existed; the toolkit heavy lock code changed at about 08:04. Relaunched as attempt3.
+chain stopped at eval-cite-t0 exit 143

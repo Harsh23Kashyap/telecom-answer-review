@@ -1,0 +1,15 @@
+Using CPython 3.13.14
+Creating virtual environment at: ./private/a4-env/.venv
+Downloading numpy (4.8MiB)
+Downloading scipy (21.3MiB)
+ Downloaded numpy
+ Downloaded scipy
+Prepared 3 packages in 18.30s
+Installed 7 packages in 827ms
+ + iniconfig==2.3.1
+ + numpy==2.2.6
+ + packaging==26.4
+ + pluggy==1.7.0
+ + pygments==2.21.0
+ + pytest==8.4.1
+ + scipy==1.15.3

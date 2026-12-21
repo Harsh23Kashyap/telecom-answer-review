@@ -1,0 +1,10 @@
+{
+ "superseded": [
+  {
+   "record": "extension-validation.json",
+   "superseded_by": "amendment-3-validation.json",
+   "amendment": "AMENDMENT-3.md",
+   "reason": "The first validation re-derived decisions from the 978 receipts under the PROTOCOL.md Methods text as written and found 2 that differ from decisions.jsonl (question 9457 cite: quote ends with a full stop not in the chunk; question 8901 cite and forced: a list in the answer field). The sealed parser trims ' .;:,' from both ends and takes the first integer; AMENDMENT-3 writes those two details out without changing code or outputs. Under the text as written the primary is RR 1.86 (1.07 to 2.93), 43 declined, forced 257 of 326; under the sealed parser RR 1.91 (1.09 to 3.00), 42 declined, forced 258 of 326; H1 supported under both. The first record's corruption tests are weak because its baseline already failed; the new record's nine corruption tests each fail a specific check on an otherwise passing baseline."
+  }
+ ]
+}

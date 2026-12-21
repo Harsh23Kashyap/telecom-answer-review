@@ -1,0 +1,1 @@
+{"attempt": 1, "started": "2026-12-16T07:08:08+0530", "already_done": 0, "server": {"host": "127.0.0.1:11434", "version": "0.32.1", "manifest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e", "checked": "2026-12-16T07:08:08+0530"}, "problems": [], "num_parallel_note": "shared server runs OLLAMA_NUM_PARALLEL=2"}

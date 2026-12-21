@@ -1,0 +1,198 @@
+{
+ "label": "post hoc, non-blind (fix round 1, 16 December)",
+ "forced_vs_phi2_overall": {
+  "table": {
+   "both_right": 220,
+   "forced_only": 38,
+   "phi2_only": 38,
+   "both_wrong": 30
+  },
+  "forced_right": 258,
+  "phi2_right": 258,
+  "n": 326,
+  "mcnemar_exact_p": 1.0,
+  "forced_minus_phi2": 0.0,
+  "forced_minus_phi2_ci95": [
+   -0.05214723926380368,
+   0.049079754601226995
+  ],
+  "text_as_written": {
+   "forced_right": 257,
+   "forced_only": 38,
+   "phi2_only": 39,
+   "mcnemar_exact_p": 1.0
+  }
+ },
+ "validator_rederivation": {
+  "record": "results/amendment-3-validation.json",
+  "rule": "amendment-3",
+  "decisions_rederived": 978,
+  "equal_to_decisions_jsonl": 978,
+  "arms": [
+   "cite",
+   "forced",
+   "nocontext"
+  ]
+ },
+ "retrieval_file_and_cluster_proxy": {
+  "chunk_fields": [
+   "doc_text",
+   "rank",
+   "score"
+  ],
+  "document_field_present": false,
+  "proxy": "clusters of questions sharing an identical top-1 chunk text",
+  "clusters": 321,
+  "cluster_size_counts": {
+   "1": 317,
+   "2": 3,
+   "3": 1
+  },
+  "rr_cluster_bootstrap_ci95": [
+   1.098003540519276,
+   3.0299960778885184
+  ]
+ },
+ "shared_declines": {
+  "runs": [
+   "eval-cite-t0-a1",
+   "eval-cite-t07-s1-a1",
+   "eval-cite-t07-s2-a1"
+  ],
+  "declined_per_run": [
+   42,
+   55,
+   58
+  ],
+  "declined_by_all": 15,
+  "declined_by_exactly": {
+   "0": 225,
+   "1": 62,
+   "2": 24,
+   "3": 15
+  },
+  "pairwise_overlap": {
+   "eval-cite-t0-a1 & eval-cite-t07-s1-a1": 18,
+   "eval-cite-t0-a1 & eval-cite-t07-s2-a1": 31,
+   "eval-cite-t07-s1-a1 & eval-cite-t07-s2-a1": 20
+  }
+ },
+ "ppi_recall_poststratified": {
+  "weights": {
+   "phi2_error": 0.20218579234972678,
+   "phi2_correct": 0.7978142076502732
+  },
+  "stratum_estimates": {
+   "phi2_error": {
+    "ppi": 0.6995230524642289,
+    "labelled": 34
+   },
+   "phi2_correct": {
+    "ppi": 0.8385740971357409,
+    "labelled": 88
+   }
+  },
+  "poststratified_ppi": 0.8104599514917741,
+  "poststratified_ppi_ci95": [
+   0.740969844007969,
+   0.8748523331715978
+  ],
+  "error_stratum_census_recall": 0.5,
+  "census_plus_ppi": 0.7701192250372578,
+  "census_plus_ppi_ci95": [
+   0.7024881391112806,
+   0.8334547662416515
+  ],
+  "label_conflicts_sample_vs_error_file": 8,
+  "interval_method": "stratified bootstrap of the 366, labelled questions carried inside their stratum"
+ },
+ "attributable_fraction_retrieval": {
+  "definition": "P(miss | error) x (1 - 1/RR_miss), RR_miss = P(error | miss) / P(error | hit)",
+  "af": 0.35983463189696296,
+  "af_ci95": [
+   0.22105137861072854,
+   0.4958438227331022
+  ],
+  "share_of_errors_with_miss": 0.5,
+  "miss_rate_among_correct": 0.14772727272727273,
+  "rr_miss": 3.5672149744753265,
+  "p_error_given_miss": 0.4617129892229155,
+  "p_error_given_hit": 0.12943234218476704,
+  "errors_labelled": 74,
+  "errors_with_miss": 37,
+  "correct_labelled": 88,
+  "correct_with_miss": 13,
+  "share_of_draws_below_half": 0.9803,
+  "sample_only_af": 0.17173090512267775,
+  "sample_only_af_ci95": [
+   0.005794417250959149,
+   0.35231660231660233
+  ],
+  "sample_only_errors": 34,
+  "sample_only_errors_with_miss": 11,
+  "sample_errors_label_crosstab": {
+   "sample 0 / error file 0": 10,
+   "sample 0 / error file 1": 1,
+   "sample 1 / error file 0": 7,
+   "sample 1 / error file 1": 16
+  },
+  "note": "non-blind, post hoc; causal reading assumes a fixed miss would err at the hit rate"
+ },
+ "within_model_endpoint_t0": {
+  "outcome": "same model's forced-arm error",
+  "table": [
+   [
+    14,
+    28
+   ],
+   [
+    54,
+    230
+   ]
+  ],
+  "rr": 1.7530864197530864,
+  "rr_ci95": [
+   0.9652736181168557,
+   2.768902867269356
+  ],
+  "fisher_p": 0.041664980052020746
+ },
+ "discrepant_error_placements": {
+  "note": "Table IV's 80.3% implies 72 errors, the file lists 74; two file errors treated as correct",
+  "both_in_declined": {
+   "table": [
+    [
+     13,
+     29
+    ],
+    [
+     53,
+     231
+    ]
+   ],
+   "rr": 1.6585804132973945,
+   "rr_ci95": [
+    0.8733177792847147,
+    2.6630648442390092
+   ]
+  },
+  "both_in_answered": {
+   "table": [
+    [
+     15,
+     27
+    ],
+    [
+     51,
+     233
+    ]
+   ],
+   "rr": 1.9887955182072827,
+   "rr_ci95": [
+    1.1374565293499825,
+    3.1390635197168293
+   ]
+  }
+ },
+ "holm_type_levels_used": 12
+}

@@ -1,0 +1,13 @@
+# Numbers in the built page that are names or identifiers, not measurements.
+# 3GPP release numbers, part of a document name ("Release 17", "Release 18")
+18
+# option and chunk numbers in the saved example's decision record (identifiers 1 to 5 and 1 to 13)
+3
+4
+5
+# the TeleQnA identifier of the saved example question
+8665
+# the commit prefix of the authors' repository
+8d45393
+# the version of the paper's licence, CC BY 4.0
+4.0

@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en" data-type="product" data-radius="soft" data-buttons="solid" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>ColBERT telecom QA, rechecked: the released Phi-2 files recounted</title>
+<meta name="description" content="A recount of a ColBERT and Phi-2 pipeline for 3GPP questions from its released files, with a local agent that must quote a chunk or decline, run on 11 decodes.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ColBERT telecom QA, rechecked">
+<meta property="og:description" content="Phi-2 was right on 292 of 366 released answers, and 37 of its 74 errors had no answer-bearing chunk in the top 13.">
+<meta property="og:image" content="%SITE_URL%share.jpg">
+<meta property="og:url" content="%SITE_URL%">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="%SITE_URL%">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#c3d7e5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121a21" media="(prefers-color-scheme: dark)">
+<meta name="site-kind" content="tech">
+<meta name="page-type" content="product">
+<link rel="stylesheet" href="/assets/motion/motion.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>(function(){try{var t=JSON.parse(localStorage.getItem('colbert-qa-theme')||'{}').theme;if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}})()</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="/assets/motion/motion.js"><link rel="modulepreload" href="/assets/system.js"><link rel="modulepreload" href="/assets/moments/moments.js"><link rel="modulepreload" href="/assets/moments/lib.js"><link rel="modulepreload" href="/assets/moments/pinned-chapters/moment.js">
+</head>
+<body>
+<!-- plan line 1: kind tech (page type product, site-kind tech).
+     plan line 2: hero product; palette swap-pastels with accent #766069 (registry distance), ink #16212b; type fraunces;
+     moment pinned-chapters; nav-split; footer-columns; close-photo dealt again as the close-word head row without the
+     name (no photographs); rhythm brand-band; buttons solid; mark arc. -->
+<header class="nav nav--split">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#paper">Paper</a></div>
+      <div class="nav__item"><a class="nav__link" href="#errors">Errors</a></div>
+      <div class="nav__item"><a class="nav__link" href="#method">Method</a></div>
+      <div class="nav__item"><a class="nav__link" href="#seeds">Seeds</a></div>
+      <div class="nav__item"><a class="nav__link" href="#checks">Checks</a></div>
+    </nav>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>Telecom QA recheck</a>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#bench">Inspect the questions</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--product" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text hero__in">
+      <div class="hero__head">
+        <div>
+          <h1 id="hero-h" data-enter-media>When should telecom QA decline?</h1>
+          <p class="hero__lead" data-enter-media>A fine-tuned Phi-2 read the 13 best ColBERT chunks for each 3GPP question. In the released files it is right on 292 of 366, and half of its 74 errors had no answer-bearing chunk. Across eight saved model runs, quote-based declines did not clearly outperform the retrieval-score control.</p>
+        </div>
+        <div class="btn-row"><a class="btn btn--primary" href="#bench">Inspect the questions</a><a class="btn btn--secondary" href="#paper">See the recount</a></div>
+      </div>
+      <div class="hero__stage stage-field">
+        <figure class="waffle waffle--hero"><!--@waffle--></figure>
+        <div class="waffle__note">
+          <p>Control: BM25 finds the answer text for 94 of 122 labelled questions, ColBERT for 98.</p>
+          <p class="waffle__key"><span class="key key--miss" aria-hidden="true"></span>Phi-2 wrong, no answer-bearing chunk in the top 13 <span class="key key--wrong" aria-hidden="true"></span>Phi-2 wrong, answer text retrieved <span class="key" aria-hidden="true"></span>Phi-2 right</p>
+          <p>The bench opens on question 8665, an error of this kind.</p>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="paper" style="--hm: 2" aria-labelledby="paper-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="paper-h">The paper's 5 figures, recounted from its files</h2>
+        <p>Gichamba, Idris, Ebiyau, Nyberg and Mitamura answered multiple-choice 3GPP questions for an ITU challenge. ColBERT retrieves 13 chunks, a fine-tuned Phi-2 picks an option, and an ensemble scores the answers.</p>
+      </div>
+      <div class="grid repro">
+        <div class="span-6 repro__text">
+          <p>Counted from the released files; the authors' code carries no license and was not run. Ticks mark the reported values.</p>
+          <figure class="viz viz--recount"><!--@recount--></figure>
+        </div>
+        <div class="span-6 repro__table frame" role="region" aria-label="Reported and recounted figures" tabindex="0">
+          <table class="ledger">
+            <thead><tr><th scope="col">Figure in the paper</th><th scope="col">Recounted</th><th scope="col">Match</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">ColBERT, answer in the top 13 (Table I)</th><td data-label="Recounted">98 of 122 (80.3%)</td><td data-label="Match">Exact</td></tr>
+              <tr><th scope="row">BM25, same 122 questions (Table I)</th><td data-label="Recounted">94 of 122 (77.1%)</td><td data-label="Match">Exact</td></tr>
+              <tr><th scope="row">GPT-4o-mini judge says found</th><td data-label="Recounted">355 of 366 (96.99%)</td><td data-label="Match">Exact</td></tr>
+              <tr><th scope="row">Phi-2 accuracy, 80.3% (Table IV)</th><td data-label="Recounted">292 of 366 (79.8%)</td><td data-label="Match">Fig. 2 value at k = 13</td></tr>
+              <tr><th scope="row">Falcon accuracy, 60.1% (Table IV)</th><td data-label="Recounted">222 of 366 (60.7%)</td><td data-label="Match">Not exact</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="errors" style="--hm: 2" aria-labelledby="errors-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="errors-h">Retrieval misses in Phi-2's errors and correct answers</h2>
+        <p>The paper counts errors that had a miss: 37 of 74, half. Misses also occur on 13 of 88 correct sample questions, so a miss accounts for 0.36 of the errors (95% interval 0.22 to 0.50).</p>
+      </div>
+      <div class="grid attr">
+        <div class="span-5 attr__text">
+          <p>Same counts, a different estimand: errors with a miss, against errors a miss accounts for. Post hoc, not blind.</p>
+          <!--@attr-->
+        </div>
+        <figure class="span-7 viz viz--rail" role="region" aria-label="Share of errors a miss accounts for" tabindex="0">
+          <!--@attrrail-->
+          <p class="t-small rail__note">A miss goes with a 3.57-fold Phi-2 error risk; the share is below one half in 98% of bootstrap draws. With the 122-question sample's own labels it is 0.17 (0.01 to 0.35).</p>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="method" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="method-h">
+    <div class="wrap mo-pc__grid">
+      <div class="mo-pc__text">
+        <h2 id="method-h">How the agent declines 42 of 326 questions at temperature 0</h2>
+        <ol class="mo-pc__steps">
+          <li class="mo-pc__step">
+            <h3>ColBERT hands over 13 chunks</h3>
+            <p>The agent reads the chunks Phi-2 read, from the released retrieval file. Retrieval was not rerun.</p>
+            <figure class="mo-pc__visual viz viz--scores" role="region" aria-label="ColBERT scores of the saved example" tabindex="0"><!--@scores--></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>The agent quotes 1 of the 13 chunks or abstains</h3>
+            <p>Qwen2.5 7B, 4-bit, picks an option and copies a sentence. An answer counts only if 20 or more of its characters appear verbatim in the 13 chunks: a string match, not a support check.</p>
+            <figure class="mo-pc__visual viz viz--record"><!--@record--></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>31 quotes matched no chunk and count as declines</h3>
+            <p>With the 11 abstentions, the agent declined 42 of 326 questions and answered 284.</p>
+            <figure class="mo-pc__visual viz viz--reasons" role="region" aria-label="Decisions by reason" tabindex="0"><!--@reasons--></figure>
+          </li>
+        </ol>
+      </div>
+      <div class="mo-pc__visuals frame"></div>
+    </div>
+  </section>
+
+  <section class="section" id="seeds" style="--hm: 2" aria-labelledby="seeds-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="seeds-h">Agent declines against ColBERT's score, 11 decodes</h2>
+        <p>Over 8 new seeds at temperature 0.7, sealed before decoding, the agent minus ColBERT top-1 log risk ratio averaged 0.024 (95% interval -0.556 to 0.637): inconclusive.</p>
+      </div>
+      <div class="grid verdict">
+        <div class="span-5 verdict__text">
+          <p>Per seed, Phi-2's risk ratio on declined against answered ran from 1.45 to 2.25, and 3 of 8 seeds met the sealed target. Pooled: 1.72 (1.05 to 2.57).</p>
+          <p>At temperature 0 it was 1.91 (1.09 to 3.00); seeds 1 and 2 gave 1.06 (0.53 to 1.74) and 1.54 (0.90 to 2.42). In all, 4 of 11 decodes meet the target.</p>
+          <p class="forest__key"><span class="key key--dot" aria-hidden="true"></span>Agent, meets the target <span class="key key--ring" aria-hidden="true"></span>Agent <span class="key key--sq" aria-hidden="true"></span>ColBERT, same count</p>
+        </div>
+        <figure class="span-7 viz viz--forest" role="region" aria-label="Risk ratios of the 11 decodes" tabindex="0"><!--@forest--></figure>
+      </div>
+    </div>
+  </section>
+
+<section class="section bench-section" id="bench" style="--h: 2" aria-labelledby="bench-h">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <div>
+          <h2 id="bench-h">Question bench for all 326 questions</h2>
+          <p>Filter, open a question to see its evidence, pin up to three to compare, then export them as a case file with its data hash.</p>
+        </div>
+      </div>
+      <p id="status" class="bench__status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+      <div id="error" class="bench__error" hidden>
+        <p>The saved results could not be loaded. Check the connection and press Retry.</p>
+        <button id="retry" class="btn btn--secondary" type="button">Retry</button>
+      </div>
+      <div id="app" class="bench" hidden></div>
+    </div>
+  </section>
+
+  <section class="section ground-brand" id="checks" style="--hm: 2" aria-labelledby="checks-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="checks-h">Validation and reruns of all 11 decodes</h2>
+      </div>
+      <div class="grid checks-grid">
+        <div class="span-6 checks__text">
+          <div class="check"><h3>A second implementation re-derived 3,260 of 3,260 decisions</h3><p>It covers seeds 1 to 10 and rejected 12 of 12 planted corruptions.</p></div>
+          <div class="check"><h3>The protocol text re-derives 978 of 978 decisions</h3><p>The first validation differed on 2 of 978: read as written, 43 declined and a risk ratio of 1.86 (1.07 to 2.93).</p></div>
+          <div class="check"><h3>Reruns matched 326 of 326 decisions</h3><p>Each rerun used a fresh environment on the same warm shared model server, prompt cache on.</p></div>
+        </div>
+        <figure class="span-6 viz viz--wall"><!--@wall--></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="notes" style="--hm: 2" aria-labelledby="notes-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="notes-h">Methods, limits and sources for 326 questions</h2></div>
+      <div class="grid notes-grid">
+        <div class="span-6 notes">
+          <details>
+            <summary>The application</summary>
+            <p>The bench reads <code>data.json</code>, which the build writes only from validated results: question text and options (TeleQnA, MIT), Phi-2's released outcome, the agent's decisions, the 13 ColBERT scores and any human recall label. The export carries the data hash and claim ids; <code>tools/check_export.py</code> checks it.</p>
+            <p>No model-written text is shown, only decisions and option numbers. The questions hold no email addresses, phone numbers or personal names, so nothing was redacted.</p>
+          </details>
+          <details>
+            <summary>The extension</summary>
+            <p>Not in the paper: an agent that must quote a chunk or decline, and whether its declines mark Phi-2's errors better than ColBERT's top-1 score at the same count. Agent: qwen2.5:7b-instruct, 4-bit, through Ollama, an open stand-in larger than Phi-2. Over 8 sealed seeds the ratio of risk ratios is 1.02 (0.57 to 1.89); with seeds 1 and 2 added the mean difference is -0.033 (-0.602 to 0.552).</p>
+          </details>
+          <details>
+            <summary>The reproduction</summary>
+            <p>Released-output replay only: Table I, the judge figure and the Phi-2 and Falcon files were recounted. Phi-2 and ColBERT were not rerun, and the Release 18 corpus was not fetched. Forced to pick on the same chunks, the agent was right on 258 of 326 (79.1%) and so was Phi-2, on different questions: 38 right only for the agent and 38 only for Phi-2 (exact McNemar p = 1.0).</p>
+          </details>
+          <details>
+            <summary>Methods and limits</summary>
+            <p>Current archive checks re-derived all saved decisions: 58 primary checks and 151 eight-seed checks passed, with 9 and 12 planted corruptions rejected. These are checks of saved records, not new model calls. <a href="verification/current-validation.json">Read the verification scope</a>.</p>
+            <p>326 public questions outside a 40-question development slice; intervals from 10,000 bootstrap resamples, by question and seed across the 8 seeds. One 4-bit 7B model, no fine-tuning; questions treated as independent. The attribution is post hoc and assumes a fixed miss would err at the hit rate. Poststratified prediction-powered recall over 366 questions is 81.0% (74.1% to 87.5%), against 97.0% from the judge alone.</p>
+          </details>
+          <details>
+            <summary>Evidence for each claim</summary>
+            <!--@claims-->
+          </details>
+          <details>
+            <summary>Sources and licences</summary>
+            <p>Paper: Gichamba et al., "ColBERT Retrieval and Ensemble Response Scoring for Language Model Question Answering", IEEE Globecom Workshops, <a class="link" href="https://arxiv.org/abs/2408.10808">arXiv abstract</a> (CC BY 4.0). Released files: <a class="link" href="https://github.com/Alexgichamba/itu_qna_challenge">the authors' repository</a>, no license, used for counts only. Questions: <a class="link" href="https://github.com/netop-team/TeleQnA">TeleQnA</a>, MIT. Typefaces Fraunces and Figtree, SIL Open Font License. Page system: tasteskill, MIT.</p>
+          </details>
+        </div>
+        <figure class="span-6 viz viz--labels">
+          <p class="labels__head">Claims by evidence label</p>
+          <!--@labels-->
+        </figure>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing" id="contact" style="--hm: 2" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div><h2 id="close-h">The 326 questions, one at a time</h2><p class="t-lead">Each opens with its evidence and its declines over 8 seeds, and exports with the data hash.</p></div>
+        <a class="btn btn--primary" href="#bench">Inspect the questions</a>
+      </div>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>Telecom QA recheck</a>
+          <p class="footer__lede">A recheck of released telecom QA outputs.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Study</h3><ul><li><a href="#paper">Paper</a></li><li><a href="#errors">Errors</a></li><li><a href="#method">Method</a></li><li><a href="#seeds">Seeds</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Tools</h3><ul><li><a href="#bench">Bench</a></li><li><a href="#checks">Checks</a></li><li><a href="#notes">Notes</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Sources</h3><ul><li><a href="https://arxiv.org/abs/2408.10808">Paper</a></li><li><a href="https://github.com/netop-team/TeleQnA">TeleQnA</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Display</h3><ul><li><button class="theme-toggle" type="button" id="theme-toggle" aria-pressed="false">Dark theme</button></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <p>Harsh Kashyap · <a href="https://github.com/Harsh23Kashyap/telecom-answer-review">Source and saved results</a></p>
+        <p>An independent study of ColBERT Retrieval and Ensemble Response Scoring for Language Model Question Answering; not affiliated with or endorsed by its authors.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+<nav class="actionbar" aria-label="Main action"><a class="btn btn--primary" href="#bench">Inspect the questions</a></nav>
+<script type="module" src="/assets/system.js"></script>
+<script type="module" src="/assets/motion/motion.js"></script>
+<script type="module" src="/assets/layout/layout.js"></script>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

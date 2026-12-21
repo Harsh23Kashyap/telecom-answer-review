@@ -1,0 +1,27 @@
+{
+ "ran": true,
+ "command": "scripts/a2_chain.sh",
+ "started": "2026-12-09T11:55:59+0530",
+ "finished": "2026-12-09T17:30:52+0530",
+ "exit_code": 0,
+ "outputs": [
+  "results/runs/eval-cite-t0-a1/meta.json",
+  "results/runs/eval-cite-t0-a1/server-a1.json",
+  "results/runs/eval-cite-t0-a1/decisions.jsonl",
+  "results/runs/eval-cite-t0-a1/progress.jsonl",
+  "results/runs/eval-cite-t0-a1/done.json",
+  "results/runs/eval-forced-t0-a1/meta.json",
+  "results/runs/eval-forced-t0-a1/server-a1.json",
+  "results/runs/eval-forced-t0-a1/decisions.jsonl",
+  "results/runs/eval-forced-t0-a1/progress.jsonl",
+  "results/runs/eval-forced-t0-a1/done.json",
+  "results/runs/eval-nocontext-t0-a1/meta.json",
+  "results/runs/eval-nocontext-t0-a1/server-a1.json",
+  "results/runs/eval-nocontext-t0-a1/decisions.jsonl",
+  "results/runs/eval-nocontext-t0-a1/progress.jsonl",
+  "results/runs/eval-nocontext-t0-a1/done.json",
+  "results/analysis/primary.json"
+ ],
+ "receipts": 978,
+ "amendment": "AMENDMENT-2.md"
+}

@@ -1,0 +1,49 @@
+{
+ "R1_colbert_human_hits": [
+  98,
+  122
+ ],
+ "R2_bm25_human_hits": [
+  94,
+  122
+ ],
+ "R2_same_questions_as_R1": true,
+ "R3_judge_found_top13": [
+  355,
+  366
+ ],
+ "R4_phi2_correct": [
+  292,
+  366
+ ],
+ "R5_errors_by_category": {
+  "Standards specifications": {
+   "questions": 303,
+   "phi2_errors": 65
+  },
+  "Standards overview": {
+   "questions": 63,
+   "phi2_errors": 9
+  }
+ },
+ "R6_sample_misses_hits": [
+  24,
+  98
+ ],
+ "R6_error_set_misses_hits": [
+  37,
+  37
+ ],
+ "judge_on_human_misses_found": [
+  20,
+  24
+ ],
+ "judge_on_human_hits_found": [
+  98,
+  98
+ ],
+ "phi2_errors_in_sample": [
+  34,
+  122
+ ]
+}

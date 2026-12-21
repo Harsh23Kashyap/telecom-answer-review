@@ -1,0 +1,1382 @@
+{
+ "validator": "validate/validate_amendment4.py",
+ "amendment": "AMENDMENT-4.md",
+ "rule": "amendment-3",
+ "scope": "all 8 new seeds complete",
+ "inputs": {
+  "private/upstream/data/366qs.txt": "aa7aa00c29016626bfe7172d0ce2a3850fb0107196386965510e7c07109be4bd",
+  "private/upstream/data/Retrieval Results.json": "be3e8cb50ae717a90f0a80c5b82016ea34df24e671a587a3c8bd46e71e1d00a3",
+  "private/upstream/data/errors_phi2.json": "c0dc914b7a7491bb1765aae7bbb3ffe3c938800c786f2f58806831ecf4fb6723",
+  "private/upstream/data/gpt-4o-question-topk-analysis.json": "1d1c06be8a02299a8ccc031edeaea344af07c368647879d44755967a2208e16f",
+  "private/upstream/data/brian_colbert_eval.json": "310ad84ac3d18808910360fed29fefac22db38c0129c098ab70550b2805ba22a",
+  "private/upstream/data/teddy_colbert_eval.json": "31834a65474606570dfae209036663f589f0a1ae11ea5689fb948f45b1a9bda6",
+  "private/upstream/data/phi2_human_evaluations.json": "86b937ef28853f1ee70657f91c8c2b708de4140e1c97df9b1da26a6b1c848e2f",
+  "results/runs/eval-cite-t07-s1-a1/decisions.jsonl": "36e9bd04b1ae14a8435c7b4a291c90476ea6c9374a955d2c03fcc9686176a295",
+  "results/runs/eval-cite-t07-s2-a1/decisions.jsonl": "79c0af30a7a125b8438948507888648f7ebc925691b3f4b5b3d53295d46c355c",
+  "results/runs/eval-cite-t07-s3-a4/decisions.jsonl": "bb43ec6d113e86d6a587a2cf2e2e2a1ac32ce55d1e603a35d16e9318d2dbdde0",
+  "results/runs/eval-cite-t07-s4-a4/decisions.jsonl": "c51b475a4a253d69e995c3d14aeb77043a395a712a9f4ca187d921a50bf34d7d",
+  "results/runs/eval-cite-t07-s5-a4/decisions.jsonl": "35089d033db45943831608175d48cfc87b2e4112d7a34c61db244032159803b5",
+  "results/runs/eval-cite-t07-s6-a4/decisions.jsonl": "282734f7e736926b8b8f52c979da886be7beffcceb244d350a8e98aa3a12c415",
+  "results/runs/eval-cite-t07-s7-a4/decisions.jsonl": "3ebfe1ad1da4804d0883ec67fdc678c78250e908868df6e8991f4c47465ff5ba",
+  "results/runs/eval-cite-t07-s8-a4/decisions.jsonl": "97a9afec1958f1764d4c4588cf1f665df78217eaabea93915742bc1352fce912",
+  "results/runs/eval-cite-t07-s9-a4/decisions.jsonl": "6e4675c652598d4f3f0c442a06e2fdf7142362c5b480b77d07fb1a8aa65e35f0",
+  "results/runs/eval-cite-t07-s10-a4/decisions.jsonl": "c982a5246abcf8d55620120b131d6e30db905540f11aed866c9a7fa735e999dc",
+  "results/analysis/replicates.json": "77b15d8e9fc57cfca69eb7289cfe1f44cc9d69983e3cc9c5b15fa76ddd61afee",
+  "results/analysis/posthoc-fix-round-1.json": "467a7cd753edcc133c05d0a5e8c671445f97b65a7e2cde1cd85c0a5d2414771b",
+  "results/analysis/amendment-4.json": "edda920b04512f3678eb5792fcf4512bbd76a8aa9755e4d468ed2957d037e23c"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "sha256 366qs.txt equals environment/inputs.json",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sha256 Retrieval Results.json equals environment/inputs.json",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sha256 errors_phi2.json equals environment/inputs.json",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sha256 gpt-4o-question-topk-analysis.json equals environment/inputs.json",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sha256 brian_colbert_eval.json equals environment/inputs.json",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sha256 teddy_colbert_eval.json equals environment/inputs.json",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sha256 phi2_human_evaluations.json equals environment/inputs.json",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "cohort is 326 non-slice questions; 74 Phi-2 errors in the 366",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seeds 1 and 2 present and complete",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 1: meta n=326, t=0.7, seed 1, model pinned",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 1: no duplicate question",
+   "ok": true,
+   "detail": "326 rows, 326 distinct"
+  },
+  {
+   "name": "seed 1: every decision is a cohort question",
+   "ok": true,
+   "detail": "0 outside"
+  },
+  {
+   "name": "seed 1: rows follow cohort order",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 1: done.json iff all 326 decided",
+   "ok": true,
+   "detail": "done True, 326 of 326"
+  },
+  {
+   "name": "seed 1: progress qids and statuses equal decisions",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 1: progress counter equals cohort position",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 1: one receipt and payload per decision",
+   "ok": true,
+   "detail": "0 missing []"
+  },
+  {
+   "name": "seed 1: payload sha256 equals the receipt's input hash",
+   "ok": true,
+   "detail": "0 of 326"
+  },
+  {
+   "name": "seed 1: payload model and options are the amended ones",
+   "ok": true,
+   "detail": "0 of 326"
+  },
+  {
+   "name": "seed 1: payload carries the released top-13 chunks",
+   "ok": true,
+   "detail": "0 of 326"
+  },
+  {
+   "name": "seed 1: status, option and chunk flag re-derived from receipts equal decisions.jsonl",
+   "ok": true,
+   "detail": "326 of 326 equal []"
+  },
+  {
+   "name": "seed 1: 'correct' equals answered and option == released gold",
+   "ok": true,
+   "detail": "0 differ []"
+  },
+  {
+   "name": "seed 1: counts and point estimates equal replicates.json",
+   "ok": true,
+   "detail": "RR 1.0558 vs 1.0558; declined 55 vs 55"
+  },
+  {
+   "name": "seed 1: bootstrap bounds within 0.15 of replicates.json",
+   "ok": true,
+   "detail": "[0.532, 1.738, -1.141, 0.146] vs [0.532, 1.738, -1.141, 0.146]"
+  },
+  {
+   "name": "seed 2: meta n=326, t=0.7, seed 2, model pinned",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 2: no duplicate question",
+   "ok": true,
+   "detail": "326 rows, 326 distinct"
+  },
+  {
+   "name": "seed 2: every decision is a cohort question",
+   "ok": true,
+   "detail": "0 outside"
+  },
+  {
+   "name": "seed 2: rows follow cohort order",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 2: done.json iff all 326 decided",
+   "ok": true,
+   "detail": "done True, 326 of 326"
+  },
+  {
+   "name": "seed 2: progress qids and statuses equal decisions",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 2: progress counter equals cohort position",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 2: one receipt and payload per decision",
+   "ok": true,
+   "detail": "0 missing []"
+  },
+  {
+   "name": "seed 2: payload sha256 equals the receipt's input hash",
+   "ok": true,
+   "detail": "0 of 326"
+  },
+  {
+   "name": "seed 2: payload model and options are the amended ones",
+   "ok": true,
+   "detail": "0 of 326"
+  },
+  {
+   "name": "seed 2: payload carries the released top-13 chunks",
+   "ok": true,
+   "detail": "0 of 326"
+  },
+  {
+   "name": "seed 2: status, option and chunk flag re-derived from receipts equal decisions.jsonl",
+   "ok": true,
+   "detail": "326 of 326 equal []"
+  },
+  {
+   "name": "seed 2: 'correct' equals answered and option == released gold",
+   "ok": true,
+   "detail": "0 differ []"
+  },
+  {
+   "name": "seed 2: counts and point estimates equal replicates.json",
+   "ok": true,
+   "detail": "RR 1.5402 vs 1.5402; declined 58 vs 58"
+  },
+  {
+   "name": "seed 2: bootstrap bounds within 0.15 of replicates.json",
+   "ok": true,
+   "detail": "[0.895, 2.416, -0.725, 0.545] vs [0.895, 2.416, -0.725, 0.545]"
+  },
+  {
+   "name": "seed 3: meta n=326, t=0.7, seed 3, model pinned",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 3: no duplicate question",
+   "ok": true,
+   "detail": "326 rows, 326 distinct"
+  },
+  {
+   "name": "seed 3: every decision is a cohort question",
+   "ok": true,
+   "detail": "0 outside"
+  },
+  {
+   "name": "seed 3: rows follow cohort order",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 3: done.json iff all 326 decided",
+   "ok": true,
+   "detail": "done True, 326 of 326"
+  },
+  {
+   "name": "seed 3: progress qids and statuses equal decisions",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 3: progress counter equals cohort position",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 3: one receipt and payload per decision",
+   "ok": true,
+   "detail": "0 missing []"
+  },
+  {
+   "name": "seed 3: payload sha256 equals the receipt's input hash",
+   "ok": true,
+   "detail": "0 of 326"
+  },
+  {
+   "name": "seed 3: payload model and options are the amended ones",
+   "ok": true,
+   "detail": "0 of 326"
+  },
+  {
+   "name": "seed 3: payload carries the released top-13 chunks",
+   "ok": true,
+   "detail": "0 of 326"
+  },
+  {
+   "name": "seed 3: status, option and chunk flag re-derived from receipts equal decisions.jsonl",
+   "ok": true,
+   "detail": "326 of 326 equal []"
+  },
+  {
+   "name": "seed 3: 'correct' equals answered and option == released gold",
+   "ok": true,
+   "detail": "0 differ []"
+  },
+  {
+   "name": "seed 4: meta n=326, t=0.7, seed 4, model pinned",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 4: no duplicate question",
+   "ok": true,
+   "detail": "326 rows, 326 distinct"
+  },
+  {
+   "name": "seed 4: every decision is a cohort question",
+   "ok": true,
+   "detail": "0 outside"
+  },
+  {
+   "name": "seed 4: rows follow cohort order",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 4: done.json iff all 326 decided",
+   "ok": true,
+   "detail": "done True, 326 of 326"
+  },
+  {
+   "name": "seed 4: progress qids and statuses equal decisions",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 4: progress counter equals cohort position",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 4: one receipt and payload per decision",
+   "ok": true,
+   "detail": "0 missing []"
+  },
+  {
+   "name": "seed 4: payload sha256 equals the receipt's input hash",
+   "ok": true,
+   "detail": "0 of 326"
+  },
+  {
+   "name": "seed 4: payload model and options are the amended ones",
+   "ok": true,
+   "detail": "0 of 326"
+  },
+  {
+   "name": "seed 4: payload carries the released top-13 chunks",
+   "ok": true,
+   "detail": "0 of 326"
+  },
+  {
+   "name": "seed 4: status, option and chunk flag re-derived from receipts equal decisions.jsonl",
+   "ok": true,
+   "detail": "326 of 326 equal []"
+  },
+  {
+   "name": "seed 4: 'correct' equals answered and option == released gold",
+   "ok": true,
+   "detail": "0 differ []"
+  },
+  {
+   "name": "seed 5: meta n=326, t=0.7, seed 5, model pinned",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 5: no duplicate question",
+   "ok": true,
+   "detail": "326 rows, 326 distinct"
+  },
+  {
+   "name": "seed 5: every decision is a cohort question",
+   "ok": true,
+   "detail": "0 outside"
+  },
+  {
+   "name": "seed 5: rows follow cohort order",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 5: done.json iff all 326 decided",
+   "ok": true,
+   "detail": "done True, 326 of 326"
+  },
+  {
+   "name": "seed 5: progress qids and statuses equal decisions",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 5: progress counter equals cohort position",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 5: one receipt and payload per decision",
+   "ok": true,
+   "detail": "0 missing []"
+  },
+  {
+   "name": "seed 5: payload sha256 equals the receipt's input hash",
+   "ok": true,
+   "detail": "0 of 326"
+  },
+  {
+   "name": "seed 5: payload model and options are the amended ones",
+   "ok": true,
+   "detail": "0 of 326"
+  },
+  {
+   "name": "seed 5: payload carries the released top-13 chunks",
+   "ok": true,
+   "detail": "0 of 326"
+  },
+  {
+   "name": "seed 5: status, option and chunk flag re-derived from receipts equal decisions.jsonl",
+   "ok": true,
+   "detail": "326 of 326 equal []"
+  },
+  {
+   "name": "seed 5: 'correct' equals answered and option == released gold",
+   "ok": true,
+   "detail": "0 differ []"
+  },
+  {
+   "name": "seed 6: meta n=326, t=0.7, seed 6, model pinned",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 6: no duplicate question",
+   "ok": true,
+   "detail": "326 rows, 326 distinct"
+  },
+  {
+   "name": "seed 6: every decision is a cohort question",
+   "ok": true,
+   "detail": "0 outside"
+  },
+  {
+   "name": "seed 6: rows follow cohort order",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 6: done.json iff all 326 decided",
+   "ok": true,
+   "detail": "done True, 326 of 326"
+  },
+  {
+   "name": "seed 6: progress qids and statuses equal decisions",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 6: progress counter equals cohort position",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 6: one receipt and payload per decision",
+   "ok": true,
+   "detail": "0 missing []"
+  },
+  {
+   "name": "seed 6: payload sha256 equals the receipt's input hash",
+   "ok": true,
+   "detail": "0 of 326"
+  },
+  {
+   "name": "seed 6: payload model and options are the amended ones",
+   "ok": true,
+   "detail": "0 of 326"
+  },
+  {
+   "name": "seed 6: payload carries the released top-13 chunks",
+   "ok": true,
+   "detail": "0 of 326"
+  },
+  {
+   "name": "seed 6: status, option and chunk flag re-derived from receipts equal decisions.jsonl",
+   "ok": true,
+   "detail": "326 of 326 equal []"
+  },
+  {
+   "name": "seed 6: 'correct' equals answered and option == released gold",
+   "ok": true,
+   "detail": "0 differ []"
+  },
+  {
+   "name": "seed 7: meta n=326, t=0.7, seed 7, model pinned",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 7: no duplicate question",
+   "ok": true,
+   "detail": "326 rows, 326 distinct"
+  },
+  {
+   "name": "seed 7: every decision is a cohort question",
+   "ok": true,
+   "detail": "0 outside"
+  },
+  {
+   "name": "seed 7: rows follow cohort order",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 7: done.json iff all 326 decided",
+   "ok": true,
+   "detail": "done True, 326 of 326"
+  },
+  {
+   "name": "seed 7: progress qids and statuses equal decisions",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 7: progress counter equals cohort position",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 7: one receipt and payload per decision",
+   "ok": true,
+   "detail": "0 missing []"
+  },
+  {
+   "name": "seed 7: payload sha256 equals the receipt's input hash",
+   "ok": true,
+   "detail": "0 of 326"
+  },
+  {
+   "name": "seed 7: payload model and options are the amended ones",
+   "ok": true,
+   "detail": "0 of 326"
+  },
+  {
+   "name": "seed 7: payload carries the released top-13 chunks",
+   "ok": true,
+   "detail": "0 of 326"
+  },
+  {
+   "name": "seed 7: status, option and chunk flag re-derived from receipts equal decisions.jsonl",
+   "ok": true,
+   "detail": "326 of 326 equal []"
+  },
+  {
+   "name": "seed 7: 'correct' equals answered and option == released gold",
+   "ok": true,
+   "detail": "0 differ []"
+  },
+  {
+   "name": "seed 8: meta n=326, t=0.7, seed 8, model pinned",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 8: no duplicate question",
+   "ok": true,
+   "detail": "326 rows, 326 distinct"
+  },
+  {
+   "name": "seed 8: every decision is a cohort question",
+   "ok": true,
+   "detail": "0 outside"
+  },
+  {
+   "name": "seed 8: rows follow cohort order",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 8: done.json iff all 326 decided",
+   "ok": true,
+   "detail": "done True, 326 of 326"
+  },
+  {
+   "name": "seed 8: progress qids and statuses equal decisions",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 8: progress counter equals cohort position",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 8: one receipt and payload per decision",
+   "ok": true,
+   "detail": "0 missing []"
+  },
+  {
+   "name": "seed 8: payload sha256 equals the receipt's input hash",
+   "ok": true,
+   "detail": "0 of 326"
+  },
+  {
+   "name": "seed 8: payload model and options are the amended ones",
+   "ok": true,
+   "detail": "0 of 326"
+  },
+  {
+   "name": "seed 8: payload carries the released top-13 chunks",
+   "ok": true,
+   "detail": "0 of 326"
+  },
+  {
+   "name": "seed 8: status, option and chunk flag re-derived from receipts equal decisions.jsonl",
+   "ok": true,
+   "detail": "326 of 326 equal []"
+  },
+  {
+   "name": "seed 8: 'correct' equals answered and option == released gold",
+   "ok": true,
+   "detail": "0 differ []"
+  },
+  {
+   "name": "seed 9: meta n=326, t=0.7, seed 9, model pinned",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 9: no duplicate question",
+   "ok": true,
+   "detail": "326 rows, 326 distinct"
+  },
+  {
+   "name": "seed 9: every decision is a cohort question",
+   "ok": true,
+   "detail": "0 outside"
+  },
+  {
+   "name": "seed 9: rows follow cohort order",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 9: done.json iff all 326 decided",
+   "ok": true,
+   "detail": "done True, 326 of 326"
+  },
+  {
+   "name": "seed 9: progress qids and statuses equal decisions",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 9: progress counter equals cohort position",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 9: one receipt and payload per decision",
+   "ok": true,
+   "detail": "0 missing []"
+  },
+  {
+   "name": "seed 9: payload sha256 equals the receipt's input hash",
+   "ok": true,
+   "detail": "0 of 326"
+  },
+  {
+   "name": "seed 9: payload model and options are the amended ones",
+   "ok": true,
+   "detail": "0 of 326"
+  },
+  {
+   "name": "seed 9: payload carries the released top-13 chunks",
+   "ok": true,
+   "detail": "0 of 326"
+  },
+  {
+   "name": "seed 9: status, option and chunk flag re-derived from receipts equal decisions.jsonl",
+   "ok": true,
+   "detail": "326 of 326 equal []"
+  },
+  {
+   "name": "seed 9: 'correct' equals answered and option == released gold",
+   "ok": true,
+   "detail": "0 differ []"
+  },
+  {
+   "name": "seed 10: meta n=326, t=0.7, seed 10, model pinned",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 10: no duplicate question",
+   "ok": true,
+   "detail": "326 rows, 326 distinct"
+  },
+  {
+   "name": "seed 10: every decision is a cohort question",
+   "ok": true,
+   "detail": "0 outside"
+  },
+  {
+   "name": "seed 10: rows follow cohort order",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 10: done.json iff all 326 decided",
+   "ok": true,
+   "detail": "done True, 326 of 326"
+  },
+  {
+   "name": "seed 10: progress qids and statuses equal decisions",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 10: progress counter equals cohort position",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seed 10: one receipt and payload per decision",
+   "ok": true,
+   "detail": "0 missing []"
+  },
+  {
+   "name": "seed 10: payload sha256 equals the receipt's input hash",
+   "ok": true,
+   "detail": "0 of 326"
+  },
+  {
+   "name": "seed 10: payload model and options are the amended ones",
+   "ok": true,
+   "detail": "0 of 326"
+  },
+  {
+   "name": "seed 10: payload carries the released top-13 chunks",
+   "ok": true,
+   "detail": "0 of 326"
+  },
+  {
+   "name": "seed 10: status, option and chunk flag re-derived from receipts equal decisions.jsonl",
+   "ok": true,
+   "detail": "326 of 326 equal []"
+  },
+  {
+   "name": "seed 10: 'correct' equals answered and option == released gold",
+   "ok": true,
+   "detail": "0 differ []"
+  },
+  {
+   "name": "amendment-4.json mean difference equals the recomputed one",
+   "ok": true,
+   "detail": "0.0236 vs 0.0236"
+  },
+  {
+   "name": "amendment-4.json interval within 0.15 of the recomputed one",
+   "ok": true,
+   "detail": "[-0.556, 0.637] vs [-0.568, 0.629]"
+  },
+  {
+   "name": "amendment-4.json decision equals the recomputed one",
+   "ok": true,
+   "detail": "inconclusive vs inconclusive"
+  },
+  {
+   "name": "amendment-4.json per-seed declines, target count and shared declines equal",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "amendment-4.json 10-seed mean difference equals the recomputed one",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "attributable fraction counts: 37 of 74 errors and 13 of 88 correct sample questions are misses",
+   "ok": true,
+   "detail": "37/74, 13/88"
+  },
+  {
+   "name": "attributable fraction point and RR_miss equal posthoc-fix-round-1.json",
+   "ok": true,
+   "detail": "0.3598, RR_miss 3.5672"
+  },
+  {
+   "name": "attributable fraction interval within 0.03 of posthoc-fix-round-1.json",
+   "ok": true,
+   "detail": "[0.223, 0.498] vs [0.221, 0.496]"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder two decision rows (seed 10)",
+   "rejected": true,
+   "failed_checks": [
+    "seed 10: rows follow cohort order",
+    "seed 10: progress qids and statuses equal decisions"
+   ]
+  },
+  {
+   "name": "change one ColBERT top-1 score",
+   "rejected": true,
+   "failed_checks": [
+    "sha256 Retrieval Results.json equals environment/inputs.json",
+    "seed 1: counts and point estimates equal replicates.json",
+    "amendment-4.json mean difference equals the recomputed one",
+    "amendment-4.json 10-seed mean difference equals the recomputed one"
+   ]
+  },
+  {
+   "name": "drop one decision (seed 1)",
+   "rejected": true,
+   "failed_checks": [
+    "seed 1: done.json iff all 326 decided"
+   ]
+  },
+  {
+   "name": "duplicate one decision (seed 10)",
+   "rejected": true,
+   "failed_checks": [
+    "seed 10: no duplicate question",
+    "seed 10: rows follow cohort order"
+   ]
+  },
+  {
+   "name": "replace a cohort question with a slice question (seed 2)",
+   "rejected": true,
+   "failed_checks": [
+    "seed 2: every decision is a cohort question",
+    "seed 2: rows follow cohort order",
+    "seed 2: done.json iff all 326 decided",
+    "seed 2: progress qids and statuses equal decisions",
+    "seed 2: one receipt and payload per decision"
+   ]
+  },
+  {
+   "name": "flip one 'correct' label (seed 10)",
+   "rejected": true,
+   "failed_checks": [
+    "seed 10: 'correct' equals answered and option == released gold"
+   ]
+  },
+  {
+   "name": "flip one Phi-2 outcome label",
+   "rejected": true,
+   "failed_checks": [
+    "sha256 errors_phi2.json equals environment/inputs.json",
+    "cohort is 326 non-slice questions; 74 Phi-2 errors in the 366",
+    "seed 1: counts and point estimates equal replicates.json",
+    "seed 2: counts and point estimates equal replicates.json",
+    "amendment-4.json mean difference equals the recomputed one",
+    "amendment-4.json 10-seed mean difference equals the recomputed one"
+   ]
+  },
+  {
+   "name": "relabel one unverified decline as answered (seed 1)",
+   "rejected": true,
+   "failed_checks": [
+    "seed 1: status, option and chunk flag re-derived from receipts equal decisions.jsonl",
+    "seed 1: 'correct' equals answered and option == released gold",
+    "seed 1: counts and point estimates equal replicates.json",
+    "amendment-4.json 10-seed mean difference equals the recomputed one"
+   ]
+  },
+  {
+   "name": "change one model reply in a receipt (seed 10)",
+   "rejected": true,
+   "failed_checks": [
+    "seed 10: status, option and chunk flag re-derived from receipts equal decisions.jsonl"
+   ]
+  },
+  {
+   "name": "set temperature 0 in one payload (seed 10)",
+   "rejected": true,
+   "failed_checks": [
+    "seed 10: payload sha256 equals the receipt's input hash",
+    "seed 10: payload model and options are the amended ones"
+   ]
+  },
+  {
+   "name": "flip one human retrieval label (hit to miss)",
+   "rejected": true,
+   "failed_checks": [
+    "sha256 phi2_human_evaluations.json equals environment/inputs.json",
+    "attributable fraction counts: 37 of 74 errors and 13 of 88 correct sample questions are misses",
+    "attributable fraction point and RR_miss equal posthoc-fix-round-1.json"
+   ]
+  },
+  {
+   "name": "inflate the reported seed 1 RR by 5%",
+   "rejected": true,
+   "failed_checks": [
+    "seed 1: counts and point estimates equal replicates.json"
+   ]
+  }
+ ],
+ "recomputed": {
+  "seeds": {
+   "1": {
+    "run": "eval-cite-t07-s1-a1",
+    "decisions": 326,
+    "rederived_equal": 326,
+    "complete": true,
+    "declined": 55,
+    "declined_by_status": {
+     "abstained": 12,
+     "unverified": 43,
+     "unparsed": 0
+    },
+    "table_agent": [
+     [
+      12,
+      43
+     ],
+     [
+      56,
+      215
+     ]
+    ],
+    "rr_agent": 1.0558441558441558,
+    "rr_agent_ci95": [
+     0.5323991734473998,
+     1.7377049180327866
+    ],
+    "table_colbert": [
+     [
+      17,
+      38
+     ],
+     [
+      51,
+      220
+     ]
+    ],
+    "rr_colbert": 1.6424242424242423,
+    "log_rr_diff": -0.44183275227903923,
+    "log_rr_diff_ci95": [
+     -1.1408848372189953,
+     0.14641790358607962
+    ],
+    "meets_target": false
+   },
+   "2": {
+    "run": "eval-cite-t07-s2-a1",
+    "decisions": 326,
+    "rederived_equal": 326,
+    "complete": true,
+    "declined": 58,
+    "declined_by_status": {
+     "abstained": 15,
+     "unverified": 42,
+     "unparsed": 1
+    },
+    "table_agent": [
+     [
+      17,
+      41
+     ],
+     [
+      51,
+      217
+     ]
+    ],
+    "rr_agent": 1.5402298850574712,
+    "rr_agent_ci95": [
+     0.895496100248601,
+     2.4160447761194033
+    ],
+    "table_colbert": [
+     [
+      18,
+      40
+     ],
+     [
+      50,
+      218
+     ]
+    ],
+    "rr_colbert": 1.663448275862069,
+    "log_rr_diff": -0.0769610411361284,
+    "log_rr_diff_ci95": [
+     -0.724987698672499,
+     0.5446142219506982
+    ],
+    "meets_target": false
+   },
+   "3": {
+    "run": "eval-cite-t07-s3-a4",
+    "decisions": 326,
+    "rederived_equal": 326,
+    "complete": true,
+    "declined": 56,
+    "declined_by_status": {
+     "abstained": 13,
+     "unverified": 43,
+     "unparsed": 0
+    },
+    "table_agent": [
+     [
+      16,
+      40
+     ],
+     [
+      52,
+      218
+     ]
+    ],
+    "rr_agent": 1.4835164835164834,
+    "rr_agent_ci95": [
+     0.842807426174131,
+     2.3142280271154734
+    ],
+    "table_colbert": [
+     [
+      17,
+      39
+     ],
+     [
+      51,
+      219
+     ]
+    ],
+    "rr_colbert": 1.607142857142857,
+    "log_rr_diff": -0.08004270767353638,
+    "log_rr_diff_ci95": [
+     -0.7336047168188391,
+     0.5364685666515695
+    ],
+    "meets_target": false
+   },
+   "4": {
+    "run": "eval-cite-t07-s4-a4",
+    "decisions": 326,
+    "rederived_equal": 326,
+    "complete": true,
+    "declined": 44,
+    "declined_by_status": {
+     "abstained": 11,
+     "unverified": 33,
+     "unparsed": 0
+    },
+    "table_agent": [
+     [
+      14,
+      30
+     ],
+     [
+      54,
+      228
+     ]
+    ],
+    "rr_agent": 1.6616161616161615,
+    "rr_agent_ci95": [
+     0.9139081935861809,
+     2.652331371661385
+    ],
+    "table_colbert": [
+     [
+      15,
+      29
+     ],
+     [
+      53,
+      229
+     ]
+    ],
+    "rr_colbert": 1.813893653516295,
+    "log_rr_diff": -0.0876850044991041,
+    "log_rr_diff_ci95": [
+     -0.7229743108127218,
+     0.5118209361617491
+    ],
+    "meets_target": false
+   },
+   "5": {
+    "run": "eval-cite-t07-s5-a4",
+    "decisions": 326,
+    "rederived_equal": 326,
+    "complete": true,
+    "declined": 57,
+    "declined_by_status": {
+     "abstained": 13,
+     "unverified": 43,
+     "unparsed": 1
+    },
+    "table_agent": [
+     [
+      16,
+      41
+     ],
+     [
+      52,
+      217
+     ]
+    ],
+    "rr_agent": 1.4520917678812415,
+    "rr_agent_ci95": [
+     0.8316725599064875,
+     2.2814685314685317
+    ],
+    "table_colbert": [
+     [
+      18,
+      39
+     ],
+     [
+      50,
+      219
+     ]
+    ],
+    "rr_colbert": 1.6989473684210525,
+    "log_rr_diff": -0.15700374880966478,
+    "log_rr_diff_ci95": [
+     -0.8106847243486092,
+     0.4535304127863765
+    ],
+    "meets_target": false
+   },
+   "6": {
+    "run": "eval-cite-t07-s6-a4",
+    "decisions": 326,
+    "rederived_equal": 326,
+    "complete": true,
+    "declined": 42,
+    "declined_by_status": {
+     "abstained": 11,
+     "unverified": 31,
+     "unparsed": 0
+    },
+    "table_agent": [
+     [
+      13,
+      29
+     ],
+     [
+      55,
+      229
+     ]
+    ],
+    "rr_agent": 1.5982683982683983,
+    "rr_agent_ci95": [
+     0.8543591401823108,
+     2.5689289501590666
+    ],
+    "table_colbert": [
+     [
+      13,
+      29
+     ],
+     [
+      55,
+      229
+     ]
+    ],
+    "rr_colbert": 1.5982683982683983,
+    "log_rr_diff": 0.0,
+    "log_rr_diff_ci95": [
+     -0.7165212260662395,
+     0.7124981899515515
+    ],
+    "meets_target": false
+   },
+   "7": {
+    "run": "eval-cite-t07-s7-a4",
+    "decisions": 326,
+    "rederived_equal": 326,
+    "complete": true,
+    "declined": 45,
+    "declined_by_status": {
+     "abstained": 11,
+     "unverified": 34,
+     "unparsed": 0
+    },
+    "table_agent": [
+     [
+      18,
+      27
+     ],
+     [
+      50,
+      231
+     ]
+    ],
+    "rr_agent": 2.248,
+    "rr_agent_ci95": [
+     1.366695427092321,
+     3.4390487804878047
+    ],
+    "table_colbert": [
+     [
+      15,
+      30
+     ],
+     [
+      53,
+      228
+     ]
+    ],
+    "rr_colbert": 1.7672955974842766,
+    "log_rr_diff": 0.24059046491793068,
+    "log_rr_diff_ci95": [
+     -0.3404288554673146,
+     0.8658669292578294
+    ],
+    "meets_target": true
+   },
+   "8": {
+    "run": "eval-cite-t07-s8-a4",
+    "decisions": 326,
+    "rederived_equal": 326,
+    "complete": true,
+    "declined": 42,
+    "declined_by_status": {
+     "abstained": 11,
+     "unverified": 31,
+     "unparsed": 0
+    },
+    "table_agent": [
+     [
+      14,
+      28
+     ],
+     [
+      54,
+      230
+     ]
+    ],
+    "rr_agent": 1.7530864197530864,
+    "rr_agent_ci95": [
+     0.9670942982456141,
+     2.772848698077623
+    ],
+    "table_colbert": [
+     [
+      13,
+      29
+     ],
+     [
+      55,
+      229
+     ]
+    ],
+    "rr_colbert": 1.5982683982683983,
+    "log_rr_diff": 0.09245711082191838,
+    "log_rr_diff_ci95": [
+     -0.6399869016284577,
+     0.8351204948379214
+    ],
+    "meets_target": false
+   },
+   "9": {
+    "run": "eval-cite-t07-s9-a4",
+    "decisions": 326,
+    "rederived_equal": 326,
+    "complete": true,
+    "declined": 43,
+    "declined_by_status": {
+     "abstained": 11,
+     "unverified": 32,
+     "unparsed": 0
+    },
+    "table_agent": [
+     [
+      15,
+      28
+     ],
+     [
+      53,
+      230
+     ]
+    ],
+    "rr_agent": 1.8626590609916631,
+    "rr_agent_ci95": [
+     1.0671480252028598,
+     2.9406976109821223
+    ],
+    "table_colbert": [
+     [
+      14,
+      29
+     ],
+     [
+      54,
+      229
+     ]
+    ],
+    "rr_colbert": 1.7062876830318692,
+    "log_rr_diff": 0.08768500449910399,
+    "log_rr_diff_ci95": [
+     -0.5861722290120701,
+     0.7600281424750885
+    ],
+    "meets_target": true
+   },
+   "10": {
+    "run": "eval-cite-t07-s10-a4",
+    "decisions": 326,
+    "rederived_equal": 326,
+    "complete": true,
+    "declined": 41,
+    "declined_by_status": {
+     "abstained": 11,
+     "unverified": 30,
+     "unparsed": 0
+    },
+    "table_agent": [
+     [
+      14,
+      27
+     ],
+     [
+      54,
+      231
+     ]
+    ],
+    "rr_agent": 1.802168021680217,
+    "rr_agent_ci95": [
+     1.0034952978056426,
+     2.857613711272248
+    ],
+    "table_colbert": [
+     [
+      13,
+      28
+     ],
+     [
+      55,
+      230
+     ]
+    ],
+    "rr_colbert": 1.6430155210643016,
+    "log_rr_diff": 0.09245711082191849,
+    "log_rr_diff_ci95": [
+     -0.6241052232670764,
+     0.8248380252122018
+    ],
+    "meets_target": true
+   }
+  },
+  "decisions_checked": 3260,
+  "new_seeds_started": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "new_seeds_complete": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "primary": {
+   "mean_log_rr_diff": 0.023557278759820784,
+   "ci95": [
+    -0.568360723016272,
+    0.6290453109662214
+   ],
+   "verdict": "inconclusive",
+   "seeds_meeting_target": 3,
+   "declined_by_all": 19,
+   "declined_by_any": 94
+  },
+  "secondary_10_seeds_mean_log_rr_diff": -0.03303355633366013,
+  "attributable_fraction": {
+   "af": 0.35983463189696296,
+   "af_ci95": [
+    0.22301608810268794,
+    0.49779625779625786
+   ],
+   "rr_miss": 3.5672149744753265,
+   "share_of_draws_below_half": 0.9775
+  }
+ },
+ "not_checked": [
+  "Phi-2 outcomes beyond the released errors_phi2.json",
+  "decode agreement under a fresh server (see the AMENDMENT-4 rerun record)"
+ ]
+}

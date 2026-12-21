@@ -1,0 +1,15 @@
+{
+ "arm": "cite",
+ "cohort": "eval",
+ "n": 326,
+ "temperature": 0.7,
+ "seed": 1,
+ "model": "qwen2.5:7b-instruct-q4_K_M",
+ "num_ctx": 8192,
+ "num_predict": 256,
+ "k": 13,
+ "ollama_version": "ollama version is 0.32.1",
+ "machine": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+ "started": "2026-12-09T22:02:19+0530",
+ "seal_checked": true
+}

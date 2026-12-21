@@ -1,0 +1,17 @@
+{
+ "passed": false,
+ "failed": [
+  {
+   "name": "cite: status and option re-derived from all receipts equal decisions.jsonl",
+   "ok": false,
+   "detail": "2 of 326 differ ['question 8901', 'question 9457']"
+  },
+  {
+   "name": "forced: status and option re-derived from all receipts equal decisions.jsonl",
+   "ok": false,
+   "detail": "1 of 326 differ ['question 8901']"
+  }
+ ],
+ "corruptions_rejected": 9,
+ "of": 9
+}
