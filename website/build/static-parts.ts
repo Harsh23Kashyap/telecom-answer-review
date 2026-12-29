@@ -189,7 +189,7 @@ function agreeWall(): string {
 
 function agreeWallAt(w: number, cls: string): string {
   const groups: [string, string[], number][] = [
-    [w < 400 ? "Re-derived, temperature 0" : "Re-derived from the protocol text, temperature 0", ["Cite or decline", "Forced to pick", "Options only"], 0],
+    [w < 400 ? "Amendment 3 rule, temperature 0" : "Re-derived with the Amendment 3 rule, temperature 0", ["Cite or decline", "Forced to pick", "Options only"], 0],
     [w < 400 ? "Re-derived again, temperature 0.7" : "Re-derived by the second implementation, temperature 0.7", ["Seed 1", "Seed 2", "Seed 3", "Seed 4", "Seed 5", "Seed 6", "Seed 7", "Seed 8", "Seed 9", "Seed 10"], 0],
     ["Rerun from a fresh environment", ["Cite, t = 0", "Forced", "Options only", "Seed 3"], 0],
   ];
@@ -200,7 +200,7 @@ function agreeWallAt(w: number, cls: string): string {
     for (const r of rows) { body += `<text class="axis" x="0" y="${y + 11}">${esc(r)}</text><rect class="seg seg--same" x="${left}" y="${y}" width="${w - left}" height="${bh}" rx="2"><title>${esc(r)}: 326 of 326 the same</title></rect>`; y += step; }
     y += 10;
   }
-  return `<svg class="wall ${cls}" viewBox="0 0 ${w} ${y}" role="img" aria-label="Every bar is one run of 326 questions with every decision the same: 3 arms re-derived from the protocol text, 10 seeds re-derived by the second implementation, and 4 reruns from a fresh environment">${body}</svg>`;
+  return `<svg class="wall ${cls}" viewBox="0 0 ${w} ${y}" role="img" aria-label="Every bar is one run of 326 questions with every decision the same: 3 arms re-derived with the Amendment 3 parser rule, 10 seeds re-derived by the second implementation, and 4 reruns from a fresh environment">${body}</svg>`;
 }
 
 function labelsSvg(data: { claims: { id: string }[]; claim_labels: Record<string, string> }): string {
