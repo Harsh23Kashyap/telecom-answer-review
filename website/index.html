@@ -86,7 +86,7 @@
             <thead><tr><th scope="col">Figure in the paper</th><th scope="col">Recounted</th><th scope="col">Match</th></tr></thead>
             <tbody>
               <tr><th scope="row">ColBERT, answer in the top 13 (Table I)</th><td data-label="Recounted">98 of 122 (80.3%)</td><td data-label="Match">Exact</td></tr>
-              <tr><th scope="row">BM25, same 122 questions (Table I)</th><td data-label="Recounted">94 of 122 (77.1%)</td><td data-label="Match">Exact</td></tr>
+              <tr><th scope="row">BM25, same 122 questions (Table I)</th><td data-label="Recounted">94 of 122 (77.0%)</td><td data-label="Match">Count matches; percentage corrected</td></tr>
               <tr><th scope="row">GPT-4o-mini judge says found</th><td data-label="Recounted">355 of 366 (96.99%)</td><td data-label="Match">Exact</td></tr>
               <tr><th scope="row">Phi-2 accuracy, 80.3% (Table IV)</th><td data-label="Recounted">292 of 366 (79.8%)</td><td data-label="Match">Fig. 2 value at k = 13</td></tr>
               <tr><th scope="row">Falcon accuracy, 60.1% (Table IV)</th><td data-label="Recounted">222 of 366 (60.7%)</td><td data-label="Match">Not exact</td></tr>
@@ -218,6 +218,7 @@
           <details>
             <summary>Evidence for each claim</summary>
             <p>Claim C35 below retains the original claim wording. Its 978-of-978 match uses the Amendment 3 parser details; the original protocol text alone matched 976 of 978 decisions.</p>
+            <p>Claim C15 also retains its original wording. Its BM25 count is 94 of 122, which rounds to 77.0%, not 77.1%. The recount table above uses the corrected percentage.</p>
             <!--@claims-->
           </details>
           <details>

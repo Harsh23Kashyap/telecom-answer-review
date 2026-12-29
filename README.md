@@ -25,7 +25,7 @@ A reproduction and two extensions of Gichamba, Idris, Ebiyau, Nyberg and Mitamur
 
 Released-output replay, counted fresh from the authors' released files (their scripts carry no license and were not run):
 
-- Table I: ColBERT recall at k = 13, 98 of 122 (80.3%); BM25, 94 of 122 (77.1%). Exact.
+- Table I counts: ColBERT recall at k = 13, 98 of 122 (80.3%); BM25, 94 of 122 (77.0%). The counts reproduce. The earlier 77.1% BM25 label is corrected here: 94 / 122 is 77.049%, which rounds to 77.0% at one decimal place. The historical claim ledger retains its original wording.
 - The GPT-4o-mini judge figure: 355 of 366 (96.99%). Exact.
 - Tables VII and VIII: exact.
 - Table IV: the released Phi-2 errors file gives 292 of 366 (79.8%) against the table's 80.3%; 79.8% equals the paper's Fig. 2 value at k = 13. The released Falcon file gives 222 of 366 (60.7%) against Table IV's 60.1%.
