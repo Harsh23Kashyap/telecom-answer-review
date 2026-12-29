@@ -351,3 +351,6 @@ main > :is(section, .section):not(.hero), footer.closing { height: auto; min-hei
 .mo-pc__visual.viz.viz--scores, .mo-pc__visual.viz.viz--reasons, .viz--wall { overflow-x: auto; }
 
 @media (max-width: 639px) { .viz--rail .c-narrow, .viz--forest .c-narrow { min-width: 310px; } }
+
+.detail__scores { display: grid; gap: var(--s-2); }
+.detail__scores figcaption { font-size: 0.875rem; line-height: 1.5; }

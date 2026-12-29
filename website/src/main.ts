@@ -62,10 +62,6 @@ function scoreStrip(q: Question): SVGSVGElement {
     c.setAttribute("class", i + 1 === q.cite.chunk ? "dot dot--cited" : "dot");
     svg.appendChild(c);
   });
-  const t = document.createElementNS(ns, "text");
-  t.setAttribute("x", "8"); t.setAttribute("y", String(h - 2)); t.setAttribute("class", "axis");
-  t.textContent = `Chunks 1 to 13 by rank; scores ${lo} to ${hi}`;
-  svg.appendChild(t);
   return svg;
 }
 
@@ -222,7 +218,7 @@ function renderBench(data: Study): void {
     row("Type", `${q.features.category}, release ${q.features.release === "other" ? "not tagged" : q.features.release}`);
     detail.append(dl);
     const fig = el("figure", { class: "detail__scores" });
-    fig.append(scoreStrip(q));
+    fig.append(scoreStrip(q), el("figcaption", {}, `Chunks 1 to 13 by rank. Score axis: ${Math.floor(Math.min(...q.colbert_scores)) - 1} to ${Math.ceil(Math.max(...q.colbert_scores)) + 1}.`));
     detail.append(fig);
     list.querySelectorAll<HTMLButtonElement>(".qrow").forEach((b) => b.setAttribute("aria-current", String(b.dataset.qid === q.qid)));
   }
