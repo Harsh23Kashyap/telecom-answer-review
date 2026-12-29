@@ -1,5 +1,9 @@
 # Retrieval misses and quote-or-abstain declines on released TeleQnA ColBERT outputs
 
+[Open the website](https://harsh-telecom-answer-review.dhruv249983.chatgpt.site) · [Browse the source](https://github.com/Harsh23Kashyap/telecom-answer-review)
+
+**Project guide:** [Results and limitations](FINDINGS.md) · [Study plan](PROTOCOL.md) · [Website setup](website/README.md)
+
 A reproduction and two extensions of Gichamba, Idris, Ebiyau, Nyberg and Mitamura, "ColBERT Retrieval and Ensemble Response Scoring for Language Model Question Answering", IEEE Globecom Workshops 2024 (arXiv:2408.10808, DOI 10.1109/GCWkshp64532.2024.11100297). The paper answers multiple-choice telecom questions (TeleQnA, 3GPP standards) with ColBERT retrieval over the challenge organisers' 554 Release 18 documents and a fine-tuned Phi-2. Its system always picks an option and never abstains.
 
 ## Questions
