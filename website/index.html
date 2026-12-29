@@ -73,7 +73,7 @@
   <section class="section" id="paper" style="--hm: 2" aria-labelledby="paper-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="paper-h">The paper's 5 figures, recounted from its files</h2>
+        <h2 id="paper-h">Checking 5 figures against the released files</h2>
         <p>Gichamba, Idris, Ebiyau, Nyberg and Mitamura answered multiple-choice 3GPP questions for an ITU challenge. ColBERT retrieves 13 chunks, a fine-tuned Phi-2 picks an option, and an ensemble scores the answers.</p>
       </div>
       <div class="grid repro">
@@ -105,7 +105,7 @@
       </div>
       <div class="grid attr">
         <div class="span-5 attr__text">
-          <p>Same counts, a different estimand: errors with a miss, against errors a miss accounts for. Post hoc, not blind.</p>
+          <p>The post hoc estimate adjusts for misses among correct answers. It assumes that fixing a miss would reduce the error rate to the rate seen when retrieval succeeded.</p>
           <!--@attr-->
         </div>
         <figure class="span-7 viz viz--rail" role="region" aria-label="Share of errors a miss accounts for" tabindex="0">
@@ -164,7 +164,7 @@
       <div class="section-head section-head--split">
         <div>
           <h2 id="bench-h">Question bench for all 326 questions</h2>
-          <p>Filter, open a question to see its evidence, pin up to three to compare, then export them as a case file with its data hash.</p>
+          <p>Open a question to inspect the saved decisions. Pin up to three for comparison, or export the current question as a case file with its data hash.</p>
         </div>
       </div>
       <p id="status" class="bench__status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
@@ -203,8 +203,8 @@
             <p>No model-written text is shown, only decisions and option numbers. The questions hold no email addresses, phone numbers or personal names, so nothing was redacted.</p>
           </details>
           <details>
-            <summary>The extension</summary>
-            <p>Not in the paper: an agent that must quote a chunk or decline, and whether its declines mark Phi-2's errors better than ColBERT's top-1 score at the same count. Agent: qwen2.5:7b-instruct, 4-bit, through Ollama, an open stand-in larger than Phi-2. Over 8 sealed seeds the ratio of risk ratios is 1.02 (0.57 to 1.89); with seeds 1 and 2 added the mean difference is -0.033 (-0.602 to 0.552).</p>
+            <summary>Additional experiment</summary>
+            <p>We tested whether requiring a quote or a decline would flag Phi-2's errors better than ColBERT's top-1 score, holding the number of flagged questions fixed. Agent: qwen2.5:7b-instruct, 4-bit, through Ollama, an open stand-in larger than Phi-2. Over 8 sealed seeds the ratio of risk ratios is 1.02 (0.57 to 1.89); with seeds 1 and 2 added the mean difference is -0.033 (-0.602 to 0.552).</p>
           </details>
           <details>
             <summary>The reproduction</summary>
@@ -237,7 +237,7 @@
   <div class="wrap">
     <div class="closing__cta close--word">
       <div class="section-head--split">
-        <div><h2 id="close-h">The 326 questions, one at a time</h2><p class="t-lead">Each opens with its evidence and its declines over 8 seeds, and exports with the data hash.</p></div>
+        <div><h2 id="close-h">The 326 questions, one at a time</h2><p class="t-lead">Inspect the saved decisions over 8 seeds, then export the questions you want to review.</p></div>
         <a class="btn btn--primary" href="#bench">Inspect the questions</a>
       </div>
     </div>

@@ -147,14 +147,14 @@ function renderBench(data: Study): void {
 
   function drawList(): void {
     const rows = visible();
-    const selected = rows.some((q) => q.qid === state.open) ? state.open : rows[0]?.qid ?? "";
+    const pages = Math.max(1, Math.ceil(rows.length / PAGE));
+    page = Math.min(page, pages - 1);
+    const shown = rows.slice(page * PAGE, page * PAGE + PAGE);
+    const selected = shown.some((q) => q.qid === state.open) ? state.open : shown[0]?.qid ?? "";
     const selectionChanged = selected !== state.open;
     state.open = selected;
     if (selectionChanged) save();
     count.textContent = `${rows.length} of ${data.questions.length} questions`;
-    const pages = Math.max(1, Math.ceil(rows.length / PAGE));
-    page = Math.min(page, pages - 1);
-    const shown = rows.slice(page * PAGE, page * PAGE + PAGE);
     where.textContent = rows.length ? `Rows ${page * PAGE + 1} to ${page * PAGE + shown.length}` : "";
     prev.disabled = page === 0;
     next.disabled = page >= pages - 1;
@@ -273,7 +273,7 @@ function renderBench(data: Study): void {
     if (fromWalk) page = Math.max(0, Math.floor(visible().findIndex((q) => q.qid === qid) / PAGE));
     state.open = qid; save();
     if (fromWalk) drawList();
-    drawDetail();
+    drawDetail(); drawSide();
     if (scroll) document.querySelector("#bench")?.scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth", block: "start" });
   }
 
@@ -302,6 +302,7 @@ function renderBench(data: Study): void {
   document.addEventListener("visibilitychange", () => { if (document.hidden) playing = false; });
 
 
+  page = Math.max(0, Math.floor(visible().findIndex((q) => q.qid === state.open) / PAGE));
   drawList(); drawDetail(); drawSide();
 }
 
