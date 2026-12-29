@@ -318,3 +318,36 @@ main > :is(section, .section):not(.hero), footer.closing { height: auto; min-hei
   .repro .ledger th, .repro .ledger td { border: 0; padding: 0; }
   .repro .ledger td::before { content: attr(data-label) ": "; color: var(--muted); }
 }
+
+/* Keep chart labels legible when their columns narrow. */
+.forest__key-item { display: inline-flex; align-items: center; gap: var(--s-2); white-space: nowrap; }
+.forest__key-item .key { margin-left: 0; flex-shrink: 0; }
+.rail-label-bg { fill: var(--paper); }
+.viz--rail .axis, .viz--rail .lab, .viz--forest .axis { font-size: 16px; }
+@media (max-width: 1439px) {
+ .viz--rail .c-wide, .viz--forest .c-wide { display: none !important; }
+ .viz--rail .c-narrow, .viz--forest .c-narrow { display: block !important; }
+}
+@media (max-width: 639px) { .viz--rail { padding: var(--s-5) var(--s-4); } }
+
+.viz--recount, .viz--labels { overflow-x: auto; min-width: 0; }
+.viz--labels .labels-svg { min-width: 360px; }
+.viz--scores svg, .viz--reasons svg { min-width: 330px; }
+@media (max-width: 1439px) {
+ .viz--recount .c-wide, .viz--wall .c-wide { display: none !important; }
+ .viz--recount .c-narrow, .viz--wall .c-narrow { display: block !important; }
+ .viz--scores .axis, .viz--reasons .axis { font-size: 20px; }
+}
+@media (max-width: 639px) {
+ .viz--forest { padding-inline: var(--s-4); }
+ .viz--scores, .viz--reasons { padding-inline: var(--s-2); }
+ .viz .c-narrow { min-width: 342px; }
+}
+
+.viz { min-width: 0; }
+
+.viz--labels { grid-template-columns: minmax(0, 1fr); }
+
+.mo-pc__visual.viz.viz--scores, .mo-pc__visual.viz.viz--reasons, .viz--wall { overflow-x: auto; }
+
+@media (max-width: 639px) { .viz--rail .c-narrow, .viz--forest .c-narrow { min-width: 310px; } }

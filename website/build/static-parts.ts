@@ -75,8 +75,8 @@ function waffle366(a: any, phi2Right: number): string {
 // Errors: the 74 errors beside the 88 correct questions of the 122-question sample, misses first in each.
 function attrWaffles(a: any): string {
   const groups: Group[] = [
-    { n: a.errors_labelled, cls: [`sq--wrong sq--miss:${a.errors_with_miss}`, `sq--wrong:${a.errors_labelled - a.errors_with_miss}`], cols: 10, head: String(a.errors_labelled), label: ["Phi-2 errors"], foot: `${a.errors_with_miss} with a retrieval miss` },
-    { n: a.correct_labelled, cls: [`sq--right sq--miss:${a.correct_with_miss}`, `sq--right:${a.correct_labelled - a.correct_with_miss}`], cols: 10, head: String(a.correct_labelled), label: ["correct, sample"], foot: `${a.correct_with_miss} with a retrieval miss` },
+    { n: a.errors_labelled, cls: [`sq--wrong sq--miss:${a.errors_with_miss}`, `sq--wrong:${a.errors_labelled - a.errors_with_miss}`], cols: 10, head: String(a.errors_labelled), label: ["Phi-2 errors"], foot: `${a.errors_with_miss} retrieval misses` },
+    { n: a.correct_labelled, cls: [`sq--right sq--miss:${a.correct_with_miss}`, `sq--right:${a.correct_labelled - a.correct_with_miss}`], cols: 10, head: String(a.correct_labelled), label: ["correct, sample"], foot: `${a.correct_with_miss} retrieval misses` },
   ];
   const label = `${a.errors_labelled} Phi-2 errors, ${a.errors_with_miss} of them with a retrieval miss, beside ${a.correct_labelled} correct questions of the human-labelled sample, ${a.correct_with_miss} of them with a miss`;
   return waffleRow(groups, 20, 4, 56, label, "w-svg c-wide") + waffleRow(groups, 12, 3, 48, label, "w-svg c-narrow");
@@ -90,11 +90,11 @@ function attrRailAt(a: any, w: number, cls: string): string {
   const left = 16, right = w - 16, x = (v: number) => left + (right - left) * v;
   const f = (v: number) => v.toFixed(2);
   const rows: [string, number, number[], string][] = [["Error-file labels", a.af, a.af_ci95, "pt--agent"], ["Sample labels only", a.sample_only_af, a.sample_only_af_ci95, "pt--colbert"]];
-  const ticks = [0, 0.25, 0.5, 0.75, 1].map((t) => `<line class="${t === 0.5 ? "grid grid--ref" : "grid"}" x1="${x(t)}" x2="${x(t)}" y1="40" y2="150"/><text class="axis" x="${x(t)}" y="168" text-anchor="middle">${t}</text>`).join("");
-  return `<svg class="${cls}" viewBox="0 0 ${w} 180" role="img" aria-label="Share of Phi-2's errors a retrieval miss accounts for: ${f(a.af)}, 95% interval ${f(a.af_ci95[0])} to ${f(a.af_ci95[1])} with the error file's labels; ${f(a.sample_only_af)}, ${f(a.sample_only_af_ci95[0])} to ${f(a.sample_only_af_ci95[1])} with the sample's own labels; the dashed line is the paper's half">`
-    + `<text class="axis" x="${left}" y="16">${w < 400 ? "Share a miss accounts for (dashed: half)" : "Share of errors a miss accounts for (dashed: the paper's half)"}</text>${ticks}`
-    + rows.map(([name, v, [lo, hi], cls], i) => { const y = 70 + i * 52;
-      return `<text class="lab" x="${x(lo)}" y="${y - 14}">${name}: ${f(v)} (${f(lo)} to ${f(hi)})</text><line class="ci" x1="${x(lo)}" x2="${x(hi)}" y1="${y}" y2="${y}"/><circle class="pt ${cls}" cx="${x(v)}" cy="${y}" r="7"><title>${name}: ${f(v)}, 95% interval ${f(lo)} to ${f(hi)}</title></circle>`; }).join("")
+  const ticks = [0, 0.25, 0.5, 0.75, 1].map((t) => `<line class="${t === 0.5 ? "grid grid--ref" : "grid"}" x1="${x(t)}" x2="${x(t)}" y1="80" y2="210"/><text class="axis" x="${x(t)}" y="232" text-anchor="middle">${t}</text>`).join("");
+  return `<svg class="${cls}" viewBox="0 0 ${w} 246" role="img" aria-label="Share of Phi-2's errors a retrieval miss accounts for: ${f(a.af)}, 95% interval ${f(a.af_ci95[0])} to ${f(a.af_ci95[1])} with the error file's labels; ${f(a.sample_only_af)}, ${f(a.sample_only_af_ci95[0])} to ${f(a.sample_only_af_ci95[1])} with the sample's own labels; the dashed line is the paper's half">`
+    + `<text class="axis" x="${left}" y="16">${w < 400 ? "Estimated share (dashed: half)" : "Estimated share (dashed: paper’s half)"}</text>${ticks}`
+    + rows.map(([name, v, [lo, hi], cls], i) => { const y = 94 + i * 80;
+      return `<rect class="rail-label-bg" x="${left - 4}" y="${y - 62}" width="${w - 24}" height="50"/><text class="lab" x="${left}" y="${y - 40}">${name}</text><text class="lab" x="${left}" y="${y - 18}">${f(v)} (${f(lo)} to ${f(hi)})</text><line class="ci" x1="${x(lo)}" x2="${x(hi)}" y1="${y}" y2="${y}"/><circle class="pt ${cls}" cx="${x(v)}" cy="${y}" r="7"><title>${name}: ${f(v)}, 95% interval ${f(lo)} to ${f(hi)}</title></circle>`; }).join("")
     + `</svg>`;
 }
 
@@ -115,7 +115,7 @@ function forestAt(decodes: any[], a4: any, w: number, cls: string): string {
   const g = a4.geometric_mean_rr_agent, [gl, gu] = a4.geometric_mean_rr_agent_ci95;
   const pooled = `<text class="axis" x="8" y="${pooledY + 4}">8 seeds</text><line class="ci" x1="${x(gl)}" x2="${x(gu)}" y1="${pooledY}" y2="${pooledY}"/><path class="pt pt--agent" d="M${x(g)} ${pooledY - 8}l8 8-8 8-8-8z"><title>8 sealed seeds, geometric-mean risk ratio ${f(g)} (${f(gl)} to ${f(gu)})</title></path>`;
   return `<svg class="${cls}" viewBox="0 0 ${w} ${h}" role="img" aria-label="Risk ratio of Phi-2 error, declined against answered, for 11 cite-arm decodes on a log scale. Temperature 0: ${f(decodes[0].rr_agent)}. Seeds 1 to 10 at temperature 0.7 range from ${f(Math.min(...decodes.slice(1).map((d) => d.rr_agent)))} to ${f(Math.max(...decodes.slice(1).map((d) => d.rr_agent)))}. 8 sealed seeds pooled: ${f(g)}, 95% interval ${f(gl)} to ${f(gu)}. Squares mark the ColBERT lowest-score flag at the same number of questions.">`
-    + band + `<text class="axis" x="${left}" y="16">Risk ratio, log scale (1 = no difference)</text>` + ticks + rows + pooled + `</svg>`;
+    + band + `<text class="axis" x="${w < 400 ? 8 : left}" y="16">${w < 400 ? "Risk ratio (1 = no difference), log scale" : "Risk ratio, log scale (1 = no difference)"}</text>` + ticks + rows + pooled + `</svg>`;
 }
 
 function forest(decodes: any[], a4: any): string {
@@ -130,13 +130,13 @@ function scores(r: Row): string {
   const bars = s.map((v, i) => `<circle class="${i + 1 === r.cite.chunk ? "dot dot--cited" : "dot"}" cx="${(left + i * bw + bw / 2).toFixed(1)}" cy="${y(v).toFixed(1)}" r="${i + 1 === r.cite.chunk ? 9 : 6}"/>`).join("");
   const ticks = [20, 21, 22, 23].map((t) => `<line class="grid" x1="${left}" x2="${w - 8}" y1="${y(t)}" y2="${y(t)}"/><text class="axis" x="${left - 8}" y="${y(t) + 4}" text-anchor="end">${t}</text>`).join("");
   const labels = s.map((_, i) => `<text class="axis" x="${(left + i * bw + bw / 2).toFixed(1)}" y="${h - bottom + 18}" text-anchor="middle">${i + 1}</text>`).join("");
-  return `<svg viewBox="0 0 ${w} ${h + 10}" role="img" aria-label="ColBERT scores of the 13 chunks for question ${num(r.qid)}, from ${s[0]} for chunk 1 down to ${s[s.length - 1]} for chunk 13; the agent cited chunk ${r.cite.chunk}">${ticks}${bars}${labels}<text class="axis" x="${left}" y="${h + 8}">Chunk rank (1 = highest ColBERT score)</text><text class="axis" x="4" y="14">ColBERT score</text></svg>`;
+  return `<svg viewBox="0 -10 ${w} ${h + 34}" role="img" aria-label="ColBERT scores of the 13 chunks for question ${num(r.qid)}, from ${s[0]} for chunk 1 down to ${s[s.length - 1]} for chunk 13; the agent cited chunk ${r.cite.chunk}">${ticks}${bars}${labels}<text class="axis" x="${left}" y="${h + 8}">Chunk rank (highest score first)</text><text class="axis" x="4" y="14">ColBERT score</text></svg>`;
 }
 
 function reasons(abstained: number, unverified: number, answered: number): string {
   const n = abstained + unverified + answered, w = 440;
   const x1 = (answered / n) * w, x2 = ((answered + unverified) / n) * w;
-  return `<svg viewBox="0 0 ${w} 150" role="img" aria-label="${n} questions: ${answered} answered with a quote found in the chunks, ${unverified} declined because the quote was not found, ${abstained} declined by abstaining">`
+  return `<svg viewBox="0 -10 ${w} 170" role="img" aria-label="${n} questions: ${answered} answered with a quote found in the chunks, ${unverified} declined because the quote was not found, ${abstained} declined by abstaining">`
     + `<rect class="seg seg--answered" x="0" y="24" width="${x1.toFixed(1)}" height="56" rx="4"/>`
     + `<rect class="seg seg--unverified" x="${(x1 + 2).toFixed(1)}" y="24" width="${(x2 - x1 - 2).toFixed(1)}" height="56" rx="4"/>`
     + `<rect class="seg seg--abstained" x="${(x2 + 2).toFixed(1)}" y="24" width="${(w - x2 - 2).toFixed(1)}" height="56" rx="4"/>`

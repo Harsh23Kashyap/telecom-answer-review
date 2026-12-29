@@ -79,7 +79,7 @@
       <div class="grid repro">
         <div class="span-6 repro__text">
           <p>Counted from the released files; the authors' code carries no license and was not run. Ticks mark the reported values.</p>
-          <figure class="viz viz--recount"><!--@recount--></figure>
+          <figure class="viz viz--recount" role="region" aria-label="Recounted figures" tabindex="0"><!--@recount--></figure>
         </div>
         <div class="span-6 repro__table frame" role="region" aria-label="Reported and recounted figures" tabindex="0">
           <table class="ledger">
@@ -152,7 +152,7 @@
         <div class="span-5 verdict__text">
           <p>Per seed, Phi-2's risk ratio on declined against answered ran from 1.45 to 2.25, and 3 of 8 seeds met the sealed target. Pooled: 1.72 (1.05 to 2.57).</p>
           <p>At temperature 0 it was 1.91 (1.09 to 3.00); seeds 1 and 2 gave 1.06 (0.53 to 1.74) and 1.54 (0.90 to 2.42). In all, 4 of 11 decodes meet the target.</p>
-          <p class="forest__key"><span class="key key--dot" aria-hidden="true"></span>Agent, meets the target <span class="key key--ring" aria-hidden="true"></span>Agent <span class="key key--sq" aria-hidden="true"></span>ColBERT, same count</p>
+          <p class="forest__key"><span class="forest__key-item"><span class="key key--dot" aria-hidden="true"></span>Agent, meets the target</span><span class="forest__key-item"><span class="key key--ring" aria-hidden="true"></span>Agent</span><span class="forest__key-item"><span class="key key--sq" aria-hidden="true"></span>ColBERT, same count</span></p>
         </div>
         <figure class="span-7 viz viz--forest" role="region" aria-label="Risk ratios of the 11 decodes" tabindex="0"><!--@forest--></figure>
       </div>
@@ -187,7 +187,7 @@
           <div class="check"><h3>The amended parser rule re-derives 978 of 978 decisions</h3><p>The original protocol text differed on 2 of 978 decisions: read as written, 43 declined and a risk ratio of 1.86 (1.07 to 2.93). Amendment 3 documents punctuation trimming and taking the first integer from the answer field; it did not change the saved outputs.</p></div>
           <div class="check"><h3>Reruns matched 326 of 326 decisions</h3><p>Each rerun used a fresh environment on the same warm shared model server, prompt cache on.</p></div>
         </div>
-        <figure class="span-6 viz viz--wall"><!--@wall--></figure>
+        <figure class="span-6 viz viz--wall" role="region" aria-label="Saved decision agreement" tabindex="0"><!--@wall--></figure>
       </div>
     </div>
   </section>
@@ -226,7 +226,7 @@
             <p>Paper: Gichamba et al., "ColBERT Retrieval and Ensemble Response Scoring for Language Model Question Answering", IEEE Globecom Workshops, <a class="link" href="https://arxiv.org/abs/2408.10808">arXiv abstract</a> (CC BY 4.0). Released files: <a class="link" href="https://github.com/Alexgichamba/itu_qna_challenge">the authors' repository</a>, no license, used for counts only. Questions: <a class="link" href="https://github.com/netop-team/TeleQnA">TeleQnA</a>, MIT. Typefaces Fraunces and Figtree, SIL Open Font License. Page system: tasteskill, MIT.</p>
           </details>
         </div>
-        <figure class="span-6 viz viz--labels">
+        <figure class="span-6 viz viz--labels" role="region" aria-label="Claims by evidence type" tabindex="0">
           <p class="labels__head">Claims by evidence label</p>
           <!--@labels-->
         </figure>
