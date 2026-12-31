@@ -67,7 +67,7 @@ npm run preview
 
 ## Evidence labels
 
-`released-output replay` for the paper's numbers; `actual local execution` for the model runs; `separately implemented local validation` for the second implementations (3,260 of 3,260 AMENDMENT-4 decisions re-derived, 12 of 12 planted corruptions rejected; the first t = 0 record differed on 3 arm-specific decisions across 2 questions (975 of 978 matched; see the counting correction in `PUBLICATION_NOTES.md`)); `clean rerun` for the fresh-environment reruns (326 of 326 decisions equal in each t = 0 arm and for seed 3, on the same warm shared server); `authored diagnostic` for post hoc counts; `locally QA checked` for the site; `awaiting deployment` for hosting.
+`released-output replay` for the paper's numbers; `actual local execution` for the model runs; `separately implemented local validation` for the second implementations (3,260 of 3,260 AMENDMENT-4 decisions re-derived, 12 of 12 planted corruptions rejected; the first t = 0 record differed on 3 arm-specific decisions across 2 questions (975 of 978 matched; see the counting correction in `PUBLICATION_NOTES.md`)); `clean rerun` for the fresh-environment reruns (326 of 326 decisions equal in each t = 0 arm and for seed 3, on the same warm shared server); `authored diagnostic` for post hoc counts; `locally QA checked` for the site; [public website](https://harsh-telecom-answer-review.dhruv249983.chatgpt.site) for hosting.
 
 The original claims C20 and C35, findings and Amendment 3 remain preserved. Their summaries conflate two affected questions with three arm-specific decisions. The website explains this beside the original claims; the amended parser still matches all 978 saved decisions.
 
